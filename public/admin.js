@@ -6,8 +6,9 @@
  * 1. Simulación de listado de base de datos actual para administración.
  * 2. Eventos de envío de formularios para agregar nuevos ítems de contenido.
  * 3. Actualización de variables de donaciones simuladas.
- * 4. Animación de "Toast notifications" retro pixel.
- * 5. Acciones de eliminar y editar (simulados por consola con feedback visual).
+ * 4. Creación de nuevas categorías en la base de datos simulada con persistencia en localStorage.
+ * 5. Animación de "Toast notifications" retro pixel.
+ * 6. Acciones de eliminar y editar (simulados por consola con feedback visual).
  */
 
 // Base de datos de prueba idéntica para visualización administrativa
@@ -22,10 +23,38 @@ const ADMIN_DATABASE = [
     { id: 8, title: "Retro Sprite Extractor", category: "PROGRAMAS", version: "v4.1.0", size: "6.5 MB" }
 ];
 
+// Lista de Categorías administrable localmente
+const ADMIN_CATEGORIES = ["JUEGOS", "PROGRAMAS"];
+
 document.addEventListener("DOMContentLoaded", () => {
+    initAdmin();
+});
+
+function initAdmin() {
+    // Cargar categorías guardadas en localStorage
+    const savedCats = JSON.parse(localStorage.getItem("retro_categories") || "[]");
+    savedCats.forEach(cat => {
+        if (!ADMIN_CATEGORIES.includes(cat)) {
+            ADMIN_CATEGORIES.push(cat);
+        }
+    });
+
+    populateCategoriesSelect();
     renderAdminTable();
     setupAdminEventListeners();
-});
+}
+
+// --------------------------------------------------------------------------
+// RELLENAR SELECT DE CATEGORÍAS DINÁMICAMENTE
+// --------------------------------------------------------------------------
+function populateCategoriesSelect() {
+    const select = document.getElementById("item-category");
+    if (!select) return;
+
+    select.innerHTML = ADMIN_CATEGORIES.map(cat => `
+        <option value="${cat}">${cat.toUpperCase()}</option>
+    `).join('');
+}
 
 // --------------------------------------------------------------------------
 // RENDERIZADO DE LA TABLA DE ARCHIVOS EN BASE DE DATOS
@@ -63,24 +92,46 @@ function setupAdminEventListeners() {
             const category = document.getElementById("item-category").value;
             const version = document.getElementById("item-version").value;
             const size = document.getElementById("item-size").value;
-            const image = document.getElementById("item-image").value;
-            const rating = document.getElementById("item-rating").value;
-            const tags = document.getElementById("item-tags").value;
-            const desc = document.getElementById("item-desc").value;
 
             // Simular inserción en Base de Datos
             const nextId = ADMIN_DATABASE.length + 1;
             const newItem = { id: nextId, title, category, version, size };
             ADMIN_DATABASE.push(newItem);
 
-            // Re-renderizar tabla de administración
             renderAdminTable();
-
-            // Mensaje de éxito interactivo
             showToast(`✓ ¡PUBLICADO! #${nextId} ${title} está ahora disponible.`);
-
-            // Limpiar formulario
             addForm.reset();
+        });
+    }
+
+    // Formulario Nuevo: Crear Categoría
+    const addCategoryForm = document.getElementById("add-category-form");
+    if (addCategoryForm) {
+        addCategoryForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+
+            const catName = document.getElementById("cat-name").value.trim().toUpperCase();
+            const catSlug = document.getElementById("cat-slug").value.trim().toLowerCase();
+
+            // Comprobar si ya existe
+            if (ADMIN_CATEGORIES.includes(catName)) {
+                showToast(`⚠ ERROR: La categoría "${catName}" ya está registrada.`);
+                return;
+            }
+
+            // Registrar categoría en memoria
+            ADMIN_CATEGORIES.push(catName);
+
+            // Persistir en localStorage para que el Home (app.js) lo reconozca
+            const savedCats = JSON.parse(localStorage.getItem("retro_categories") || "[]");
+            savedCats.push(catName);
+            localStorage.setItem("retro_categories", JSON.stringify(savedCats));
+
+            // Actualizar el select
+            populateCategoriesSelect();
+
+            showToast(`✓ CATEGORÍA REGISTRADA: "${catName}" añadida con éxito.`);
+            addCategoryForm.reset();
         });
     }
 
@@ -89,25 +140,26 @@ function setupAdminEventListeners() {
     if (donationForm) {
         donationForm.addEventListener("submit", (e) => {
             e.preventDefault();
-
-            const btc = document.getElementById("donation-btc").value;
-            const kofi = document.getElementById("donation-kofi").value;
-            const patreon = document.getElementById("donation-patreon").value;
             const meta = document.getElementById("donation-meta").value;
-
-            // Simular persistencia
             showToast(`✓ Configuración actualizada. Meta mensual: $${meta} USD.`);
         });
     }
 
     // Navegación interna administrativa
     const menuJuegosBtn = document.getElementById("menu-juegos-btn");
+    const menuCategoriasBtn = document.getElementById("menu-categorias-btn");
     const menuDonacionesBtn = document.getElementById("menu-donaciones-btn");
     const menuUsuariosBtn = document.getElementById("menu-usuarios-btn");
 
     if (menuJuegosBtn) {
         menuJuegosBtn.addEventListener("click", () => {
             showToast("Navegando a: Juegos y Programas");
+        });
+    }
+    if (menuCategoriasBtn) {
+        menuCategoriasBtn.addEventListener("click", () => {
+            const section = document.getElementById("categoria-creation-section");
+            if (section) section.scrollIntoView({ behavior: "smooth" });
         });
     }
     if (menuDonacionesBtn) {
@@ -145,7 +197,6 @@ function showToast(message) {
     toast.textContent = message;
     toast.style.display = "block";
 
-    // Quitar el toast después de 4 segundos con animación
     setTimeout(() => {
         toast.style.display = "none";
     }, 4000);

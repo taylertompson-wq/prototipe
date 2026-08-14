@@ -2,8 +2,8 @@
 -- SCRIPT DE ESQUEMA DE BASE DE DATOS SQL PARA EL PROYECTO 'CH'
 -- ==========================================================================
 -- Este archivo define las tablas lógicas requeridas para almacenar:
--- 1. Usuarios y Roles (Permisos de administradores y donantes)
--- 2. Categorías principales (Juegos, Programas)
+-- 1. Usuarios y Roles (Permisos de administradores, donantes, y usuarios comunes)
+-- 2. Categorías principales y dinámicas (Juegos, Programas, Emuladores, etc.)
 -- 3. Items de Contenido (Juegos, Mods, Herramientas, portadas, metadatos)
 -- 4. Registro de Donaciones recibidas
 -- ==========================================================================
@@ -16,24 +16,24 @@ CREATE TABLE roles (
     creado_en TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
--- Tabla de Usuarios
+-- Tabla de Usuarios (Comunes y Administradores)
 CREATE TABLE usuarios (
     id INT AUTO_INCREMENT PRIMARY KEY,
     username VARCHAR(50) NOT NULL UNIQUE,
     email VARCHAR(100) NOT NULL UNIQUE,
-    password_hash VARCHAR(255) NOT NULL, -- Contraseña encriptada (p. ej. bcrypt)
-    rol_id INT NOT NULL DEFAULT 2, -- Por defecto 'user'
-    discord_tag VARCHAR(50) NULL, -- Integración con Discord para insignias
+    password_hash VARCHAR(255) NOT NULL, -- Contraseña encriptada en el host (p. ej. bcrypt)
+    rol_id INT NOT NULL DEFAULT 2, -- Por defecto 'user' (Usuario Común)
+    discord_tag VARCHAR(50) NULL, -- Integración con Discord opcional para insignias
     creado_en TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     actualizado_en TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     FOREIGN KEY (rol_id) REFERENCES roles(id) ON DELETE RESTRICT
 );
 
--- Tabla de Categorías Principales
+-- Tabla de Categorías (Permite añadir categorías dinámicas creadas desde el panel)
 CREATE TABLE categorias (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    nombre VARCHAR(100) NOT NULL UNIQUE, -- 'JUEGOS', 'PROGRAMAS'
-    slug VARCHAR(100) NOT NULL UNIQUE, -- 'juegos', 'programas'
+    nombre VARCHAR(100) NOT NULL UNIQUE, -- 'JUEGOS', 'PROGRAMAS', 'EMULADORES'
+    slug VARCHAR(100) NOT NULL UNIQUE, -- 'juegos', 'programas', 'emuladores'
     descripcion TEXT NULL,
     creado_en TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
@@ -54,7 +54,7 @@ CREATE TABLE items (
     url_imagen VARCHAR(255) NOT NULL, -- URL de la portada pixel art
     url_descarga VARCHAR(255) NOT NULL, -- URL del ejecutable/zip retro
     es_destacado BOOLEAN NOT NULL DEFAULT FALSE, -- Destacado en pantalla de inicio
-    creado_por INT NOT NULL, -- ID del Admin que lo subió
+    creado_por INT NOT NULL, -- ID del Admin/User que lo subió
     creado_en TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     actualizado_en TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     FOREIGN KEY (categoria_id) REFERENCES categorias(id) ON DELETE CASCADE,
@@ -80,17 +80,21 @@ CREATE TABLE donaciones (
 -- Insertar Roles
 INSERT INTO roles (id, nombre_rol, descripcion) VALUES
 (1, 'admin', 'Administrador con acceso total al panel de carga y edición'),
-(2, 'user', 'Usuario general que puede descargar y donar'),
+(2, 'user', 'Usuario general que puede descargar, registrarse y donar'),
 (3, 'donator', 'Usuario que ha apoyado económicamente y tiene privilegios visuales');
 
--- Insertar Categorías
+-- Insertar Categorías iniciales
 INSERT INTO categorias (id, nombre, slug, descripcion) VALUES
 (1, 'JUEGOS', 'juegos', 'Videojuegos independientes, ROM hacks y modificaciones de títulos clásicos'),
 (2, 'PROGRAMAS', 'programas', 'Software utilitario, trackers de música de 8 bits y suites artísticas pixel art');
 
--- Insertar Usuario Administrador inicial (La contraseña es un hash simulado para 'admin123')
+-- Insertar Usuario Administrador inicial (La contraseña es un hash de prueba para 'admin123')
 INSERT INTO usuarios (id, username, email, password_hash, rol_id, discord_tag) VALUES
 (1, 'AdminRetro', 'admin@ch.com', '$2b$12$6K/GidZ6Z/M74q9M6gX6re7U5Z5N4Y7K7v7S7H7O7G7e7T7C7H7O', 1, 'admin_ch#1337');
+
+-- Insertar Usuario Común de prueba (La contraseña es un hash de prueba para 'usuario123')
+INSERT INTO usuarios (id, username, email, password_hash, rol_id, discord_tag) VALUES
+(2, 'PixelGamer', 'user@ch.com', '$2b$12$R6aY.eD06N4gW9M8t9b7O.3UuE2qG0v6P6a9F9e9D9i9N9j9S9O', 2, 'pixel_gamer#1995');
 
 -- Insertar Registros de Contenido iniciales (Mismo contenido de app.js)
 INSERT INTO items (id, titulo, slug, categoria_id, tipo, version, tamano_archivo, valoracion_inicial, descargas_conteo, descripcion_corta, descripcion_detallada, url_imagen, url_descarga, es_destacado, creado_por) VALUES
