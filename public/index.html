@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CH - Portal Retro Pixel Art</title>
+    <!--
+      Carga de tipografías Pixel Art de Google Fonts:
+      - 'Press Start 2P': Perfecta para títulos, botones, etiquetas y textos pequeños que requieren aspecto de 8 bits.
+      - 'VT323': Ideal para descripciones, párrafos y listas, con gran legibilidad en estilo terminal retro.
+    -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+    <!-- Vinculación de estilos principales -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Efecto CRT (Tubo de Rayos Catódicos) con scanlines y flickering opcional para máxima inmersión retro -->
+    <div class="crt-overlay"></div>
+    <div class="crt-flicker"></div>
+
+    <!-- Barra de Anuncios superior (Marquee/Marquesina deslizable en color rosa/rojo) -->
+    <div class="top-marquee-container">
+        <div class="top-marquee-content">
+            ✦ GRATIS PARA SIEMPRE . APOYA EL PROYECTO . BIENVENIDO A CH - PIXELHAVEN . LA MAYOR COLECCIÓN DE JUEGOS Y PROGRAMAS . DESCARGA RÁPIDA . SIN VIRUS . GRATIS PARA SIEMPRE ✦
+        </div>
+    </div>
+
+    <!-- Contenedor Principal con diseño de pantalla de arcade -->
+    <div class="arcade-container">
+
+        <!-- Encabezado (Header): Logotipo a la izquierda, navegación a la derecha -->
+        <header class="main-header">
+            <div class="logo-area">
+                <!-- Logotipo Pixel Art CH diseñado con CSS Grid/Bloques o caracter unicode pixelado -->
+                <div class="pixel-logo-wrapper">
+                    <span class="pixel-logo-icon">🕹️</span>
+                    <div class="logo-text">
+                        <span class="logo-title">CH</span>
+                        <span class="logo-subtitle">★ TU PORTAL DE DESCARGAS ★</span>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#" class="nav-link active" data-target="home">✦ INICIO</a></li>
+                    <li><a href="#top" class="nav-link" data-target="top">✦ TOP 100</a></li>
+                    <li><a href="#novedades" class="nav-link" data-target="novedades">✦ NOVEDADES</a></li>
+                    <li><a href="admin.html" class="nav-link admin-btn">✦ MI CUENTA / ADMIN</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- Buscador Central Dinámico: Barra de búsqueda principal estilo Pixel Art -->
+        <section class="search-section">
+            <div class="search-outer-box">
+                <div class="search-label">▼ BUSCA LO QUE NECESITAS ▼</div>
+                <div class="search-input-wrapper">
+                    <div class="search-filters-tabs">
+                        <button class="filter-tab active" data-search-filter="todo">TODO</button>
+                        <button class="filter-tab" data-search-filter="juegos">JUEGOS</button>
+                        <button class="filter-tab" data-search-filter="progs">PROGS</button>
+                    </div>
+                    <div class="search-input-field-container">
+                        <input type="text" id="main-search-input" placeholder="Buscar juegos, programas..." autocomplete="off">
+                        <button id="search-action-btn" class="pixel-btn">🔍 BUSCAR</button>
+                    </div>
+                </div>
+                <div class="search-status-text">
+                    Presiona <span class="kbd">ENTER</span> para buscar • <span id="titles-count">8</span> títulos disponibles
+                </div>
+                <!-- Menú desplegable para sugerencias de autocompletado en tiempo real -->
+                <div id="search-suggestions" class="suggestions-box hidden"></div>
+            </div>
+        </section>
+
+        <!-- Diseño de Dos Columnas: Sidebar a la derecha, Contenido a la izquierda -->
+        <div class="content-layout">
+
+            <!-- Panel de Contenido Principal (Main Grid) -->
+            <main class="main-content">
+                <!-- Sección: DESTACADOS -->
+                <section class="grid-section" id="destacados-section">
+                    <h2 class="section-title"><span class="title-decor">■</span> ▲ DESTACADOS</h2>
+                    <div class="pixel-grid" id="destacados-grid">
+                        <!-- Las tarjetas se generan dinámicamente mediante JS (app.js) -->
+                    </div>
+                </section>
+
+                <!-- Sección: RECIÉN AGREGADOS -->
+                <section class="grid-section" id="recientes-section">
+                    <h2 class="section-title"><span class="title-decor">■</span> ▰ RECIÉN AGREGADOS</h2>
+                    <div class="pixel-grid" id="recientes-grid">
+                        <!-- Las tarjetas se generan dinámicamente mediante JS (app.js) -->
+                    </div>
+                </section>
+            </main>
+
+            <!-- Barra Lateral de Categorías y Datos (Sidebar) -->
+            <aside class="sidebar">
+
+                <!-- Filtros Rápidos (Categorías) -->
+                <div class="sidebar-box">
+                    <div class="sidebar-box-title">⁝ CATEGORIAS</div>
+                    <div class="sidebar-box-content">
+                        <ul class="categories-list">
+                            <li><button class="category-btn active" data-category="ALL">✦ TODO</button></li>
+                            <li><button class="category-btn" data-category="JUEGOS">✦ JUEGOS</button></li>
+                            <li><button class="category-btn" data-category="PROGRAMAS">✦ PROGRAMAS</button></li>
+                        </ul>
+                        <!-- Estadísticas de conteo de categorías dinámicas -->
+                        <div class="category-counts">
+                            <div class="count-item">Juegos disponibles: <span id="count-games" class="neon-pink">0</span></div>
+                            <div class="count-item">Programas disponibles: <span id="count-tools" class="neon-pink">0</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Estadísticas del Sitio (Stats del Sitio) -->
+                <div class="sidebar-box">
+                    <div class="sidebar-box-title">⁝ STATS DEL SITIO</div>
+                    <div class="sidebar-box-content stats-content">
+                        <div class="stat-line">Descargas hoy: <span class="stat-val animate-pulse">42,510</span></div>
+                        <div class="stat-line">Usuarios online: <span class="stat-val neon-cyan">1,337</span></div>
+                        <div class="stat-line">Títulos totales: <span class="stat-val" id="stats-total-titles">8</span></div>
+                    </div>
+                </div>
+
+                <!-- Redes Sociales -->
+                <div class="sidebar-box">
+                    <div class="sidebar-box-title">⁝ REDES SOCIALES</div>
+                    <div class="sidebar-box-content socials-content">
+                        <a href="https://discord.gg" target="_blank" class="social-link btn-discord">🎮 DISCORD</a>
+                        <a href="https://telegram.org" target="_blank" class="social-link btn-telegram">✈ TELEGRAM</a>
+                        <a href="https://youtube.com" target="_blank" class="social-link btn-youtube">📺 YOUTUBE</a>
+                        <a href="https://twitter.com" target="_blank" class="social-link btn-twitter">🐤 TWITTER / X</a>
+                    </div>
+                </div>
+
+                <!-- Apoya el Proyecto / Donar -->
+                <div class="sidebar-box highlight-box">
+                    <div class="sidebar-box-title">▲ APOYA EL PROYECTO</div>
+                    <div class="sidebar-box-content donation-content">
+                        <p class="donate-text">Ayúdanos a mantener los servidores retro activos y libres de publicidad comercial.</p>
+                        <button id="donate-trigger" class="pixel-btn donate-btn">💖 DONAR AHORA</button>
+                    </div>
+                </div>
+
+            </aside>
+        </div>
+
+        <!-- Pie de Página (Footer) -->
+        <footer class="main-footer">
+            <div class="footer-bottom">
+                <p>© 2026 CH PORTAL RETRO. HECHO CON 👾 PIXEL ART Y AMOR AL RETROGAMING.</p>
+                <p class="footer-disclaimer">Todos los programas, mods y juegos pertenecen a sus respectivos creadores.</p>
+            </div>
+        </footer>
+
+    </div> <!-- Fin .arcade-container -->
+
+    <!-- Modal de Donaciones (Estilo Pixel Art Retro) -->
+    <div id="donation-modal" class="modal hidden">
+        <div class="modal-content pixel-box">
+            <div class="modal-header">
+                <h3>💖 APOYA AL PROYECTO CH</h3>
+                <button class="close-modal-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Tu apoyo es fundamental para poder seguir alojando archivos pesados, mods raros y preservando la cultura retro.</p>
+
+                <div class="donation-methods">
+                    <div class="donation-method-card">
+                        <span class="method-icon">₿</span>
+                        <div class="method-info">
+                            <strong>Bitcoin (BTC):</strong>
+                            <code class="bitcoin-address">bc1qretro8bitpixelartneonlights999x</code>
+                        </div>
+                    </div>
+                    <div class="donation-method-card">
+                        <span class="method-icon">☕</span>
+                        <div class="method-info">
+                            <strong>Ko-fi / PayPal:</strong>
+                            <a href="https://ko-fi.com" target="_blank" class="pixel-link">ko-fi.com/ch_retro</a>
+                        </div>
+                    </div>
+                    <div class="donation-method-card">
+                        <span class="method-icon">💳</span>
+                        <div class="method-info">
+                            <strong>Patreon:</strong>
+                            <a href="https://patreon.com" target="_blank" class="pixel-link">patreon.com/ch_retro</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="donation-footer-note">
+                    ¡Gracias por ser parte de la resistencia retro! Recibirás una insignia exclusiva en Discord.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para visualización de detalles del ítem / Descarga -->
+    <div id="download-modal" class="modal hidden">
+        <div class="modal-content pixel-box">
+            <div class="modal-header">
+                <h3 id="dl-title">Juego</h3>
+                <button class="close-modal-btn" id="dl-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="dl-detail-layout">
+                    <div class="dl-detail-img-container">
+                        <img id="dl-image" src="" alt="Portada del juego">
+                    </div>
+                    <div class="dl-detail-info">
+                        <p class="dl-desc" id="dl-desc">Descripción...</p>
+                        <div class="dl-meta">
+                            <div><strong>Categoría:</strong> <span id="dl-category">Juegos</span></div>
+                            <div><strong>Versión:</strong> <span id="dl-version">v1.0.0</span></div>
+                            <div><strong>Tamaño:</strong> <span id="dl-size">1.2 GB</span></div>
+                            <div><strong>Valoración:</strong> <span id="dl-rating">⭐⭐⭐⭐⭐</span></div>
+                            <div><strong>Descargas:</strong> <span id="dl-downloads-count">124.5K</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sección del proceso de descarga simulada interactiva -->
+                <div class="download-simulation-box">
+                    <button id="start-download-btn" class="pixel-btn dl-action-btn">📥 INICIAR DESCARGA</button>
+                    <div id="progress-container" class="progress-container hidden">
+                        <div class="progress-bar-outer">
+                            <div id="progress-bar-inner" class="progress-bar-inner"></div>
+                        </div>
+                        <div id="progress-status-text">Conectando con el servidor de espejos retro... 0%</div>
+                    </div>
+                    <div id="download-complete-msg" class="download-success-msg hidden">
+                        ✓ ¡DESCARGA COMPLETADA! El instalador se ha guardado en tu sistema.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Carga del JavaScript interactivo -->
+    <script src="app.js"></script>
+</body>
+</html>

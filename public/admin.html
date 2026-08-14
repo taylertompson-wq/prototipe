@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CH - Panel de Administración Privado</title>
+    <!-- Carga de fuentes pixeladas de Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+    <!-- Reutilizamos el estilo general con extensiones en admin.css -->
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Estilos adicionales específicos del panel administrativo */
+        .admin-layout {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+        @media(min-width: 1024px) {
+            .admin-layout {
+                grid-template-columns: 280px 1fr;
+            }
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            font-family: var(--font-pixel-heading);
+            font-size: 11px;
+            color: var(--color-blue-neon);
+            margin-bottom: 8px;
+        }
+        .form-control {
+            width: 100%;
+            background-color: var(--color-bg-darker);
+            border: 2px solid var(--color-purple-grid);
+            color: #fff;
+            font-family: var(--font-pixel-body);
+            font-size: 20px;
+            padding: 8px 12px;
+            outline: none;
+        }
+        .form-control:focus {
+            border-color: var(--color-pink-neon);
+            box-shadow: 0 0 8px var(--color-pink-glow);
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+        @media(min-width: 600px) {
+            .form-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        .table-responsive {
+            overflow-x: auto;
+            margin-top: 20px;
+        }
+        .pixel-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-family: var(--font-pixel-body);
+            font-size: 19px;
+            text-align: left;
+        }
+        .pixel-table th, .pixel-table td {
+            border: 2px solid var(--color-purple-grid);
+            padding: 12px;
+        }
+        .pixel-table th {
+            background-color: var(--color-purple-grid);
+            color: var(--color-blue-neon);
+            font-family: var(--font-pixel-heading);
+            font-size: 10px;
+        }
+        .pixel-table tr:hover {
+            background-color: rgba(255, 42, 116, 0.08);
+        }
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--color-bg-dark);
+            border: 3px solid var(--color-pink-neon);
+            box-shadow: 0 0 15px var(--color-pink-glow);
+            padding: 15px 25px;
+            font-family: var(--font-pixel-heading);
+            font-size: 11px;
+            color: #fff;
+            z-index: 1000;
+            display: none;
+            animation: slideIn 0.3s forwards;
+        }
+        @keyframes slideIn {
+            from { transform: translateY(100px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .admin-sidebar-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .admin-sidebar-btn {
+            text-align: left;
+            font-size: 11px;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <!-- Efecto CRT retro -->
+    <div class="crt-overlay"></div>
+    <div class="crt-flicker"></div>
+
+    <!-- Contenedor Arcade -->
+    <div class="arcade-container">
+
+        <!-- Header -->
+        <header class="main-header">
+            <div class="logo-area">
+                <div class="pixel-logo-wrapper">
+                    <span class="pixel-logo-icon">🛠️</span>
+                    <div class="logo-text">
+                        <span class="logo-title">CH ADMIN</span>
+                        <span class="logo-subtitle">★ CONTROLES DE LA REVOLUCIÓN RETRO ★</span>
+                    </div>
+                </div>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html" class="nav-link">✦ VOLVER AL PORTAL</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- Layout de dos columnas -->
+        <div class="admin-layout">
+
+            <!-- Columna Izquierda: Menú / Acciones Rápidas -->
+            <aside class="admin-sidebar">
+                <div class="sidebar-box">
+                    <div class="sidebar-box-title">⁝ OPERACIONES PRIVADAS</div>
+                    <div class="sidebar-box-content admin-sidebar-menu">
+                        <button class="pixel-btn admin-sidebar-btn" id="menu-juegos-btn">✦ JUEGOS Y PROGRAMAS</button>
+                        <button class="pixel-btn admin-sidebar-btn" id="menu-donaciones-btn" style="background-color: var(--color-bg-dark); border-color: var(--color-purple-grid);">✦ CUENTA DE DONACIONES</button>
+                        <button class="pixel-btn admin-sidebar-btn" id="menu-usuarios-btn" style="background-color: var(--color-bg-dark); border-color: var(--color-purple-grid);">✦ CONTROL DE USUARIOS</button>
+                    </div>
+                </div>
+
+                <div class="sidebar-box">
+                    <div class="sidebar-box-title">⁝ ESTADO DEL SERVIDOR</div>
+                    <div class="sidebar-box-content">
+                        <div class="stat-line">CPU: <span class="neon-cyan">12%</span></div>
+                        <div class="stat-line">Ram: <span class="neon-cyan">2.1GB/16GB</span></div>
+                        <div class="stat-line">Logs: <span class="neon-pink">0 ERRORES</span></div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Columna Derecha: Panel de formularios / Administración -->
+            <main class="admin-main">
+
+                <!-- Box 1: Subir nuevo Programa o Videojuego -->
+                <section class="sidebar-box">
+                    <div class="sidebar-box-title">▲ PUBLICAR CONTENIDO RETRO (NUEVO JUEGO / MOD / PROGRAMA)</div>
+                    <div class="sidebar-box-content">
+                        <form id="add-item-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="item-title">TÍTULO DEL JUEGO O PROGRAMA</label>
+                                    <input type="text" id="item-title" class="form-control" placeholder="Ej. Zelda 64 HD Remake" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="item-category">CATEGORÍA</label>
+                                    <select id="item-category" class="form-control" required>
+                                        <option value="JUEGOS">Juegos (Indie, Mods, ROM Hacks)</option>
+                                        <option value="PROGRAMAS">Programas (Trackers, Suites de Arte, etc.)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="item-version">VERSIÓN DEL SOFTWARE</label>
+                                    <input type="text" id="item-version" class="form-control" placeholder="Ej. v1.0.4" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="item-size">TAMAÑO DEL ARCHIVO</label>
+                                    <input type="text" id="item-size" class="form-control" placeholder="Ej. 142.5 MB" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="item-image">URL DE LA IMAGEN DE PORTADA</label>
+                                    <input type="url" id="item-image" class="form-control" placeholder="https://picsum.photos/..." required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="item-rating">VALORACIÓN INICIAL (ESTRELLAS)</label>
+                                    <select id="item-rating" class="form-control" required>
+                                        <option value="5">⭐⭐⭐⭐⭐ (5/5)</option>
+                                        <option value="4">⭐⭐⭐⭐☆ (4/5)</option>
+                                        <option value="3">⭐⭐⭐☆☆ (3/5)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="item-tags">ETIQUETAS / TAGS (SEPARADOS POR COMA)</label>
+                                    <input type="text" id="item-tags" class="form-control" placeholder="Ej. RPG, Zelda, ROMHack, 16bits" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="item-desc">BREVE DESCRIPCIÓN EXPLICATIVA</label>
+                                <textarea id="item-desc" rows="4" class="form-control" placeholder="Escribe aquí los detalles del juego, historia de desarrollo o instrucciones de uso..." required></textarea>
+                            </div>
+
+                            <div style="text-align: right; margin-top: 15px;">
+                                <button type="submit" class="pixel-btn">💾 PUBLICAR EN VIVO</button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- Box 2: Modificar cuenta de donaciones y meta -->
+                <section class="sidebar-box">
+                    <div class="sidebar-box-title">▲ MODIFICAR CONFIGURACIÓN DE DONACIONES Y PROYECTO</div>
+                    <div class="sidebar-box-content">
+                        <form id="donation-config-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="donation-btc">DIRECCIÓN BITCOIN (BTC)</label>
+                                    <input type="text" id="donation-btc" class="form-control" value="bc1qretro8bitpixelartneonlights999x" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="donation-kofi">ENLACE KO-FI / PAYPAL</label>
+                                    <input type="text" id="donation-kofi" class="form-control" value="ko-fi.com/ch_retro" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="donation-patreon">ENLACE PATREON</label>
+                                    <input type="text" id="donation-patreon" class="form-control" value="patreon.com/ch_retro" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="donation-meta">META MENSUAL DEL SERVIDOR (USD)</label>
+                                    <input type="number" id="donation-meta" class="form-control" value="150" required>
+                                </div>
+                            </div>
+                            <div style="text-align: right; margin-top: 15px;">
+                                <button type="submit" class="pixel-btn" style="background-color: var(--color-blue-neon); color: #000; border-color: #fff;">💾 ACTUALIZAR RECURSOS</button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- Box 3: Tabla de Gestión de Contenido Actual -->
+                <section class="sidebar-box">
+                    <div class="sidebar-box-title">▲ ARCHIVOS RETRO PUBLICADOS EN LA BASE DE DATOS (MOCK)</div>
+                    <div class="sidebar-box-content">
+                        <p>A continuación se listan los recursos almacenados actualmente. Puedes editarlos o eliminarlos (simulado).</p>
+                        <div class="table-responsive">
+                            <table class="pixel-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>TÍTULO</th>
+                                        <th>CATEGORÍA</th>
+                                        <th>VERSIÓN</th>
+                                        <th>TAMAÑO</th>
+                                        <th>ACCIONES</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-items-table-body">
+                                    <!-- Se poblará dinámicamente con JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+
+        <!-- Footer del Admin -->
+        <footer class="main-footer">
+            <div class="footer-bottom">
+                <p>© 2026 CH PANEL ADMIN PRIVADO. ACCESO LIMITADO A ADMINISTRADORES.</p>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- Toast de Notificaciones -->
+    <div id="toast" class="toast">✓ CAMBIOS GUARDADOS CORRECTAMENTE</div>
+
+    <!-- Script del Admin -->
+    <script src="admin.js"></script>
+</body>
+</html>
