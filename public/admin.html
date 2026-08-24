@@ -11,7 +11,6 @@
     <!-- Reutilizamos el estilo general con extensiones -->
     <link rel="stylesheet" href="style.css">
     <style>
-        /* Estilos adicionales específicos del panel administrativo */
         .admin-layout {
             display: grid;
             grid-template-columns: 1fr;
@@ -112,11 +111,9 @@
     </style>
 </head>
 <body>
-    <!-- Efecto CRT retro -->
     <div class="crt-overlay"></div>
     <div class="crt-flicker"></div>
 
-    <!-- Contenedor Arcade -->
     <div class="arcade-container">
 
         <!-- Header -->
@@ -126,29 +123,27 @@
                     <span class="pixel-logo-icon">🛠️</span>
                     <div class="logo-text">
                         <span class="logo-title">CH ADMIN</span>
-                        <span class="logo-subtitle">★ CONTROLES DE LA REVOLUCIÓN RETRO ★</span>
+                        <span class="logo-subtitle">★ ADMINISTRACIÓN DE ENLACES Y DIRECTORIO ★</span>
                     </div>
                 </div>
             </div>
             <nav class="main-nav">
                 <ul>
-                    <li><a href="index.html" class="nav-link">✦ VOLVER AL PORTAL</a></li>
+                    <li><a href="index.html" class="nav-link">✦ VOLVER AL CATÁLOGO</a></li>
                 </ul>
             </nav>
         </header>
 
-        <!-- Layout de dos columnas -->
+        <!-- Layout -->
         <div class="admin-layout">
 
-            <!-- Columna Izquierda: Menú / Acciones Rápidas -->
             <aside class="admin-sidebar">
                 <div class="sidebar-box">
-                    <div class="sidebar-box-title">⁝ OPERACIONES PRIVADAS</div>
+                    <div class="sidebar-box-title">⁝ OPERACIONES DE DIRECTORIO</div>
                     <div class="sidebar-box-content admin-sidebar-menu">
-                        <button class="pixel-btn admin-sidebar-btn" id="menu-juegos-btn">✦ JUEGOS Y PROGRAMAS</button>
+                        <button class="pixel-btn admin-sidebar-btn" id="menu-juegos-btn">✦ INDEXAR RECURSO</button>
                         <button class="pixel-btn admin-sidebar-btn" id="menu-categorias-btn">✦ CREAR CATEGORÍA</button>
-                        <button class="pixel-btn admin-sidebar-btn" id="menu-donaciones-btn" style="background-color: var(--color-bg-dark); border-color: var(--color-purple-grid);">✦ CUENTA DE DONACIONES</button>
-                        <button class="pixel-btn admin-sidebar-btn" id="menu-usuarios-btn" style="background-color: var(--color-bg-dark); border-color: var(--color-purple-grid);">✦ CONTROL DE USUARIOS</button>
+                        <button class="pixel-btn admin-sidebar-btn" id="menu-donaciones-btn" style="background-color: var(--color-bg-dark); border-color: var(--color-purple-grid);">✦ METAS Y DONACIONES</button>
                     </div>
                 </div>
 
@@ -162,12 +157,11 @@
                 </div>
             </aside>
 
-            <!-- Columna Derecha: Panel de formularios / Administración -->
             <main class="admin-main">
 
-                <!-- Box 1: Subir nuevo Programa o Videojuego -->
+                <!-- Box 1: Indexar juego o programa con enlaces externos -->
                 <section class="sidebar-box">
-                    <div class="sidebar-box-title">▲ PUBLICAR CONTENIDO RETRO (NUEVO JUEGO / MOD / PROGRAMA)</div>
+                    <div class="sidebar-box-title">▲ INDEXAR NUEVO RECURSO CON ENLACES EXTERNOS</div>
                     <div class="sidebar-box-content">
                         <form id="add-item-form">
                             <div class="form-row">
@@ -178,7 +172,6 @@
                                 <div class="form-group">
                                     <label for="item-category">CATEGORÍA</label>
                                     <select id="item-category" class="form-control" required>
-                                        <!-- Se rellenará dinámicamente para incluir categorías nuevas -->
                                         <option value="JUEGOS">Juegos (Indie, Mods, ROM Hacks)</option>
                                         <option value="PROGRAMAS">Programas (Trackers, Suites de Arte, etc.)</option>
                                     </select>
@@ -196,57 +189,60 @@
                                 </div>
                             </div>
 
+                            <!-- Enlaces de descarga externa -->
                             <div class="form-row">
                                 <div class="form-group">
-                                    <label for="item-image">URL DE LA IMAGEN DE PORTADA</label>
-                                    <input type="url" id="item-image" class="form-control" placeholder="https://picsum.photos/..." required>
+                                    <label for="link-mega-input">ENLACE MEGA.NZ</label>
+                                    <input type="url" id="link-mega-input" class="form-control" placeholder="https://mega.nz/file/..." required>
                                 </div>
                                 <div class="form-group">
-                                    <label for="item-rating">VALORACIÓN INICIAL (ESTRELLAS)</label>
-                                    <select id="item-rating" class="form-control" required>
-                                        <option value="5">⭐⭐⭐⭐⭐ (5/5)</option>
-                                        <option value="4">⭐⭐⭐⭐☆ (4/5)</option>
-                                        <option value="3">⭐⭐⭐☆☆ (3/5)</option>
-                                    </select>
+                                    <label for="link-mediafire-input">ENLACE MEDIAFIRE</label>
+                                    <input type="url" id="link-mediafire-input" class="form-control" placeholder="https://mediafire.com/file/..." required>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="link-drive-input">ENLACE GOOGLE DRIVE</label>
+                                    <input type="url" id="link-drive-input" class="form-control" placeholder="https://drive.google.com/..." required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="item-image">URL DE LA PORTADA PIXEL ART</label>
+                                    <input type="url" id="item-image" class="form-control" placeholder="https://picsum.photos/..." required>
                                 </div>
                             </div>
 
                             <div class="form-group">
                                 <label for="item-tags">ETIQUETAS / TAGS (SEPARADOS POR COMA)</label>
-                                    <input type="text" id="item-tags" class="form-control" placeholder="Ej. RPG, Zelda, ROMHack, 16bits" required>
+                                <input type="text" id="item-tags" class="form-control" placeholder="Ej. RPG, Zelda, ROMHack, 16bits" required>
                             </div>
 
                             <div class="form-group">
                                 <label for="item-desc">BREVE DESCRIPCIÓN EXPLICATIVA</label>
-                                <textarea id="item-desc" rows="4" class="form-control" placeholder="Escribe aquí los detalles del juego, historia de desarrollo o instrucciones de uso..." required></textarea>
+                                <textarea id="item-desc" rows="3" class="form-control" placeholder="Escribe aquí los detalles del juego..." required></textarea>
                             </div>
 
                             <div style="text-align: right; margin-top: 15px;">
-                                <button type="submit" class="pixel-btn">💾 PUBLICAR EN VIVO</button>
+                                <button type="submit" class="pixel-btn">💾 INDEXAR EN ENLACES</button>
                             </div>
                         </form>
                     </div>
                 </section>
 
-                <!-- Box Nuevo: CREAR CATEGORÍA EN BASE DE DATOS -->
+                <!-- Box Creación de Categoría -->
                 <section class="sidebar-box" id="categoria-creation-section">
                     <div class="sidebar-box-title">▲ CREAR NUEVA CATEGORÍA EN LA BASE DE DATOS</div>
                     <div class="sidebar-box-content">
-                        <p style="margin-bottom: 15px; font-size: 18px;">Ingresa los datos para registrar un nuevo grupo de archivos. Se añadirá inmediatamente a los filtros dinámicos.</p>
                         <form id="add-category-form">
                             <div class="form-row">
                                 <div class="form-group">
                                     <label for="cat-name">NOMBRE DE LA CATEGORÍA</label>
-                                    <input type="text" id="cat-name" class="form-control" placeholder="Ej. MODS, EMULADORES, ROMS" required>
+                                    <input type="text" id="cat-name" class="form-control" placeholder="Ej. MODS, EMULADORES" required>
                                 </div>
                                 <div class="form-group">
                                     <label for="cat-slug">SLUG DE FILTRADO (ÚNICO)</label>
-                                    <input type="text" id="cat-slug" class="form-control" placeholder="Ej. mods, emuladores, roms" required>
+                                    <input type="text" id="cat-slug" class="form-control" placeholder="Ej. mods, emuladores" required>
                                 </div>
-                            </div>
-                            <div class="form-group">
-                                <label for="cat-desc">DESCRIPCIÓN DE LA CATEGORÍA</label>
-                                <textarea id="cat-desc" rows="2" class="form-control" placeholder="Describe qué tipo de programas o juegos pertenecen a esta nueva casilla..."></textarea>
                             </div>
                             <div style="text-align: right; margin-top: 15px;">
                                 <button type="submit" class="pixel-btn" style="background-color: var(--color-pink-neon);">💾 REGISTRAR CATEGORÍA</button>
@@ -255,43 +251,10 @@
                     </div>
                 </section>
 
-                <!-- Box 2: Modificar cuenta de donaciones y meta -->
+                <!-- Box Tabla de Recursos Indexados -->
                 <section class="sidebar-box">
-                    <div class="sidebar-box-title">▲ MODIFICAR CONFIGURACIÓN DE DONACIONES Y PROYECTO</div>
+                    <div class="sidebar-box-title">▲ ARCHIVOS RETRO INDEXADOS EN EL DIRECTORIO</div>
                     <div class="sidebar-box-content">
-                        <form id="donation-config-form">
-                            <div class="form-row">
-                                <div class="form-group">
-                                    <label for="donation-btc">DIRECCIÓN BITCOIN (BTC)</label>
-                                    <input type="text" id="donation-btc" class="form-control" value="bc1qretro8bitpixelartneonlights999x" required>
-                                </div>
-                                <div class="form-group">
-                                    <label for="donation-kofi">ENLACE KO-FI / PAYPAL</label>
-                                    <input type="text" id="donation-kofi" class="form-control" value="ko-fi.com/ch_retro" required>
-                                </div>
-                            </div>
-                            <div class="form-row">
-                                <div class="form-group">
-                                    <label for="donation-patreon">ENLACE PATREON</label>
-                                    <input type="text" id="donation-patreon" class="form-control" value="patreon.com/ch_retro" required>
-                                </div>
-                                <div class="form-group">
-                                    <label for="donation-meta">META MENSUAL DEL SERVIDOR (USD)</label>
-                                    <input type="number" id="donation-meta" class="form-control" value="150" required>
-                                </div>
-                            </div>
-                            <div style="text-align: right; margin-top: 15px;">
-                                <button type="submit" class="pixel-btn" style="background-color: var(--color-blue-neon); color: #000; border-color: #fff;">💾 ACTUALIZAR RECURSOS</button>
-                            </div>
-                        </form>
-                    </div>
-                </section>
-
-                <!-- Box 3: Tabla de Gestión de Contenido Actual -->
-                <section class="sidebar-box">
-                    <div class="sidebar-box-title">▲ ARCHIVOS RETRO PUBLICADOS EN LA BASE DE DATOS (MOCK)</div>
-                    <div class="sidebar-box-content">
-                        <p>A continuación se listan los recursos almacenados actualmente. Puedes editarlos o eliminarlos (simulado).</p>
                         <div class="table-responsive">
                             <table class="pixel-table">
                                 <thead>
@@ -300,12 +263,10 @@
                                         <th>TÍTULO</th>
                                         <th>CATEGORÍA</th>
                                         <th>VERSIÓN</th>
-                                        <th>TAMAÑO</th>
                                         <th>ACCIONES</th>
                                     </tr>
                                 </thead>
                                 <tbody id="admin-items-table-body">
-                                    <!-- Se poblará dinámicamente con JS -->
                                 </tbody>
                             </table>
                         </div>
@@ -315,19 +276,16 @@
             </main>
         </div>
 
-        <!-- Footer del Admin -->
         <footer class="main-footer">
             <div class="footer-bottom">
-                <p>© 2026 CH PANEL ADMIN PRIVADO. ACCESO LIMITADO A ADMINISTRADORES.</p>
+                <p>© 2026 CH PANEL ADMIN PRIVADO. INDEXADOR DE ENLACES EXTERNOS.</p>
             </div>
         </footer>
 
     </div>
 
-    <!-- Toast de Notificaciones -->
-    <div id="toast" class="toast">✓ CAMBIOS GUARDADOS CORRECTAMENTE</div>
+    <div id="toast" class="toast">✓ OPERACIÓN EXITOSA</div>
 
-    <!-- Script del Admin -->
     <script src="admin.js"></script>
 </body>
 </html>

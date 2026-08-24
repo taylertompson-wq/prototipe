@@ -3,27 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CH - Portal Retro Pixel Art</title>
-    <!--
-      Carga de tipografías Pixel Art de Google Fonts:
-      - 'Press Start 2P': Perfecta para títulos, botones, etiquetas y textos pequeños que requieren aspecto de 8 bits.
-      - 'VT323': Ideal para descripciones, párrafos y listas, con gran legibilidad en estilo terminal retro.
-    -->
+    <title>CH - Portal Retro Pixel Art | Catálogo de Enlaces</title>
+    <!-- Carga de tipografías Pixel Art de Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
-    <!-- Vinculación de estilos principales -->
+    <!-- Estilos retro principales -->
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- Efecto CRT (Tubo de Rayos Catódicos) con scanlines y flickering opcional para máxima inmersión retro -->
+    <!-- Efecto CRT (Tubo de Rayos Catódicos) con scanlines y flickering opcional -->
     <div class="crt-overlay"></div>
     <div class="crt-flicker"></div>
 
-    <!-- Barra de Anuncios superior (Marquee/Marquesina deslizable en color rosa/rojo) -->
+    <!-- Barra de Anuncios superior (Marquee/Marquesina deslizable) -->
     <div class="top-marquee-container">
         <div class="top-marquee-content">
-            ✦ GRATIS PARA SIEMPRE . APOYA EL PROYECTO . BIENVENIDO A CH - PIXELHAVEN . LA MAYOR COLECCIÓN DE JUEGOS Y PROGRAMAS . DESCARGA RÁPIDA . SIN VIRUS . GRATIS PARA SIEMPRE ✦
+            ✦ CH PORTAL RETRO . REPOSITORIO DE ENLACES EXTERNOS VERIFICADOS . JUEGOS INDIE, MODS Y PROGRAMAS . DESCARGA DIRECTA EN MEGA, MEDIAFIRE Y GOOGLE DRIVE ✦
         </div>
     </div>
 
@@ -31,40 +27,33 @@
     <div id="hamburger-drawer" class="drawer hidden">
         <div class="drawer-content pixel-box">
             <div class="drawer-header">
-                <h3>👾 MENÚ RETRO</h3>
+                <h3>👾 NAVEGACIÓN RETRO</h3>
                 <button id="close-drawer-btn" class="close-drawer-btn">&times;</button>
             </div>
             <div class="drawer-body">
-                <!-- Sección Login / Sesión en Menú Hamburguesa -->
-                <div class="drawer-section auth-section">
-                    <div class="drawer-section-title">⁝ MI CUENTA</div>
-                    <div id="drawer-auth-logged-out">
-                        <p class="auth-helper-text">Inicia sesión para subir mods y llevar registro de tus descargas.</p>
-                        <button id="open-login-modal-btn" class="pixel-btn login-trigger-btn" style="width:100%;">✦ INICIAR SESIÓN / REGISTRO</button>
-                    </div>
-                    <div id="drawer-auth-logged-in" class="hidden">
-                        <div class="user-profile-summary">
-                            <span class="user-avatar">👾</span>
-                            <div class="user-details">
-                                <span id="logged-username" class="neon-cyan">Invitado</span>
-                                <span id="logged-role" class="user-badge">USER</span>
-                            </div>
-                        </div>
-                        <button id="logout-btn" class="pixel-btn" style="width:100%; background-color:#f44336; border-color:#fff; margin-top:10px;">CERRAR SESIÓN</button>
-                    </div>
+                <!-- Enlaces Principales de Páginas en Menú Hamburguesa -->
+                <div class="drawer-section">
+                    <div class="drawer-section-title">⁝ SECCIONES DEL SITIO</div>
+                    <ul class="drawer-nav-menu">
+                        <li><a href="index.html" class="pixel-btn drawer-nav-btn active">🎮 INICIO (CATÁLOGO)</a></li>
+                        <li><a href="marcas.html" class="pixel-btn drawer-nav-btn">🏢 PUBLICIDAD MARCAS</a></li>
+                        <li><a href="roblox.html" class="pixel-btn drawer-nav-btn">🟥 JUEGOS ROBLOX</a></li>
+                        <li><a href="noticias.html" class="pixel-btn drawer-nav-btn">📰 NOTICIAS EDITOR</a></li>
+                        <li><a href="admin.html" class="pixel-btn drawer-nav-btn admin-drawer-btn">🛠️ PANEL ADMIN</a></li>
+                    </ul>
                 </div>
 
                 <!-- Categorías en Menú Hamburguesa -->
                 <div class="drawer-section">
-                    <div class="drawer-section-title">⁝ CATEGORIAS</div>
+                    <div class="drawer-section-title">⁝ CATEGORIAS DE ARCHIVOS</div>
                     <ul class="categories-list" id="drawer-categories-list">
                         <li><button class="category-btn active" data-category="ALL">✦ TODO</button></li>
                         <li><button class="category-btn" data-category="JUEGOS">✦ JUEGOS</button></li>
                         <li><button class="category-btn" data-category="PROGRAMAS">✦ PROGRAMAS</button></li>
                     </ul>
                     <div class="category-counts">
-                        <div class="count-item">Juegos disponibles: <span id="count-games" class="neon-pink">0</span></div>
-                        <div class="count-item">Programas disponibles: <span id="count-tools" class="neon-pink">0</span></div>
+                        <div class="count-item">Juegos catalogados: <span id="count-games" class="neon-pink">0</span></div>
+                        <div class="count-item">Programas catalogados: <span id="count-tools" class="neon-pink">0</span></div>
                     </div>
                 </div>
 
@@ -72,9 +61,9 @@
                 <div class="drawer-section">
                     <div class="drawer-section-title">⁝ STATS DEL SITIO</div>
                     <div class="stats-content">
-                        <div class="stat-line">Descargas hoy: <span class="stat-val animate-pulse">42,510</span></div>
-                        <div class="stat-line">Usuarios online: <span class="stat-val neon-cyan">1,337</span></div>
-                        <div class="stat-line">Títulos totales: <span class="stat-val" id="stats-total-titles">8</span></div>
+                        <div class="stat-line">Enrutamientos hoy: <span class="stat-val animate-pulse">42,510</span></div>
+                        <div class="stat-line">Visitantes online: <span class="stat-val neon-cyan">1,337</span></div>
+                        <div class="stat-line">Títulos indexados: <span class="stat-val" id="stats-total-titles">8</span></div>
                     </div>
                 </div>
 
@@ -92,44 +81,46 @@
                 <!-- Donación en Menú Hamburguesa -->
                 <div class="drawer-section">
                     <div class="drawer-section-title">▲ APOYA EL PROYECTO</div>
-                    <p class="donate-text" style="font-size:16px;">Ayúdanos a mantener los servidores retro activos.</p>
+                    <p class="donate-text" style="font-size:16px;">Ayúdanos a mantener este directorio libre de enlaces caídos.</p>
                     <button id="drawer-donate-trigger" class="pixel-btn donate-btn" style="width:100%;">💖 DONAR AHORA</button>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Contenedor Principal con diseño de pantalla de arcade -->
+    <!-- Contenedor Principal Arcade -->
     <div class="arcade-container">
 
         <!-- Encabezado (Header): Logotipo a la izquierda, navegación a la derecha -->
         <header class="main-header">
             <div class="logo-area">
-                <div class="pixel-logo-wrapper">
-                    <span class="pixel-logo-icon">🕹️</span>
-                    <div class="logo-text">
-                        <span class="logo-title">CH</span>
-                        <span class="logo-subtitle">★ TU PORTAL DE DESCARGAS ★</span>
+                <a href="index.html" style="text-decoration:none;">
+                    <div class="pixel-logo-wrapper">
+                        <span class="pixel-logo-icon">🕹️</span>
+                        <div class="logo-text">
+                            <span class="logo-title">CH</span>
+                            <span class="logo-subtitle">★ DIRECTORIO DE ENLACES RETRO ★</span>
+                        </div>
                     </div>
-                </div>
+                </a>
             </div>
 
             <nav class="main-nav">
                 <ul>
-                    <li><a href="#" class="nav-link active" data-target="home">✦ INICIO</a></li>
-                    <li><a href="#top" class="nav-link" data-target="top">✦ TOP 100</a></li>
-                    <li><a href="#novedades" class="nav-link" data-target="novedades">✦ NOVEDADES</a></li>
-                    <li><a href="admin.html" class="nav-link admin-btn">✦ ADMIN PANEL</a></li>
-                    <!-- Botón Hamburguesa destacable en el header -->
+                    <li><a href="index.html" class="nav-link active">✦ INICIO</a></li>
+                    <li><a href="marcas.html" class="nav-link">✦ MARCAS</a></li>
+                    <li><a href="roblox.html" class="nav-link">✦ ROBLOX</a></li>
+                    <li><a href="noticias.html" class="nav-link">✦ NOTICIAS</a></li>
+                    <li><a href="admin.html" class="nav-link admin-btn">✦ ADMIN</a></li>
                     <li><button id="open-drawer-btn" class="pixel-btn hamburger-btn">☰ MENÚ</button></li>
                 </ul>
             </nav>
         </header>
 
-        <!-- Buscador Central Dinámico: Barra de búsqueda principal estilo Pixel Art -->
+        <!-- Buscador Central Dinámico -->
         <section class="search-section">
             <div class="search-outer-box">
-                <div class="search-label">▼ BUSCA LO QUE NECESITAS ▼</div>
+                <div class="search-label">▼ BUSCA TU JUEGO O PROGRAMA FAVORITO ▼</div>
                 <div class="search-input-wrapper">
                     <div class="search-filters-tabs">
                         <button class="filter-tab active" data-search-filter="todo">TODO</button>
@@ -137,19 +128,19 @@
                         <button class="filter-tab" data-search-filter="progs">PROGS</button>
                     </div>
                     <div class="search-input-field-container">
-                        <input type="text" id="main-search-input" placeholder="Buscar juegos, programas..." autocomplete="off">
+                        <input type="text" id="main-search-input" placeholder="Buscar enlaces de juegos, programas..." autocomplete="off">
                         <button id="search-action-btn" class="pixel-btn">🔍 BUSCAR</button>
                     </div>
                 </div>
                 <div class="search-status-text">
-                    Presiona <span class="kbd">ENTER</span> para buscar • <span id="titles-count">8</span> títulos disponibles
+                    Presiona <span class="kbd">ENTER</span> para buscar • <span id="titles-count">8</span> títulos verificados
                 </div>
-                <!-- Menú desplegable para sugerencias de autocompletado en tiempo real -->
+                <!-- Menú desplegable para sugerencias de autocompletado -->
                 <div id="search-suggestions" class="suggestions-box hidden"></div>
             </div>
         </section>
 
-        <!-- Diseño de Dos Columnas: Sidebar Ocultado por Hamburguesa para móviles, adaptado a rejilla principal -->
+        <!-- Layout Central -->
         <div class="content-layout full-width-layout">
 
             <!-- Panel de Contenido Principal (Main Grid) -->
@@ -158,7 +149,7 @@
                 <section class="grid-section" id="destacados-section">
                     <h2 class="section-title"><span class="title-decor">■</span> ▲ DESTACADOS</h2>
                     <div class="pixel-grid" id="destacados-grid">
-                        <!-- Las tarjetas se generan dinámicamente mediante JS (app.js) -->
+                        <!-- Se llena mediante JS -->
                     </div>
                 </section>
 
@@ -166,18 +157,17 @@
                 <section class="grid-section" id="recientes-section">
                     <h2 class="section-title"><span class="title-decor">■</span> ▰ RECIÉN AGREGADOS</h2>
                     <div class="pixel-grid" id="recientes-grid">
-                        <!-- Las tarjetas se generan dinámicamente mediante JS (app.js) -->
+                        <!-- Se llena mediante JS -->
                     </div>
                 </section>
             </main>
 
         </div>
 
-        <!-- Pie de Página (Footer): Redes duplicadas para mayor alcance e información -->
+        <!-- Pie de Página (Footer): Redes duplicadas -->
         <footer class="main-footer">
-            <!-- Sección de redes sociales duplicadas -->
             <div class="footer-socials-box">
-                <p class="footer-socials-title">✦ SÍGUENOS EN NUESTRAS REDES SOCIALES ✦</p>
+                <p class="footer-socials-title">✦ SÍGUENOS EN NUESTRAS REDES OFICIALES ✦</p>
                 <div class="footer-socials-grid">
                     <a href="https://discord.gg" target="_blank" class="social-link btn-discord">🎮 DISCORD</a>
                     <a href="https://telegram.org" target="_blank" class="social-link btn-telegram">✈ TELEGRAM</a>
@@ -186,73 +176,19 @@
                 </div>
             </div>
 
-            <!-- Botón destacado Donar en el footer -->
             <div class="footer-donation-area">
                 <button id="footer-donate-btn" class="pixel-btn donate-btn footer-donate-trigger">💖 APOYA EL PROYECTO / DONAR</button>
             </div>
 
             <div class="footer-bottom">
-                <p>© 2026 CH PORTAL RETRO. HECHO CON 👾 PIXEL ART Y AMOR AL RETROGAMING.</p>
-                <p class="footer-disclaimer">Todos los programas, mods y juegos pertenecen a sus respectivos creadores.</p>
+                <p>© 2026 CH PORTAL RETRO. DIRECTORIO INDEXADOR DE ENLACES EXTERNOS.</p>
+                <p class="footer-disclaimer">CH no aloja ningún archivo ejecutable en sus servidores. Todos los enlaces redirigen a servidores de terceros.</p>
             </div>
         </footer>
 
     </div> <!-- Fin .arcade-container -->
 
-    <!-- Modal de Inicio de Sesión / Registro -->
-    <div id="auth-modal" class="modal hidden">
-        <div class="modal-content pixel-box auth-modal-box">
-            <div class="modal-header">
-                <h3 id="auth-modal-title">👾 INICIAR SESIÓN</h3>
-                <button class="close-modal-btn" id="close-auth-modal-btn">&times;</button>
-            </div>
-            <div class="modal-body">
-                <!-- Pestañas para intercambiar entre Login y Registro -->
-                <div class="auth-tabs">
-                    <button id="tab-login" class="auth-tab active">INICIAR SESIÓN</button>
-                    <button id="tab-register" class="auth-tab">REGISTRARSE</button>
-                </div>
-
-                <!-- Formulario de LOGIN -->
-                <form id="login-form">
-                    <div class="form-group">
-                        <label for="login-username">USUARIO</label>
-                        <input type="text" id="login-username" class="form-control" placeholder="Ej. RetroPlayer" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="login-password">CONTRASEÑA</label>
-                        <input type="password" id="login-password" class="form-control" placeholder="••••••••" required>
-                    </div>
-                    <button type="submit" class="pixel-btn" style="width:100%; margin-top:15px; background-color: var(--color-blue-neon); color: #000; border-color: #fff;">🔑 COMPROBAR E INICIAR</button>
-                </form>
-
-                <!-- Formulario de REGISTRO (Oculto inicialmente) -->
-                <form id="register-form" class="hidden">
-                    <div class="form-group">
-                        <label for="reg-username">NUEVO USUARIO</label>
-                        <input type="text" id="reg-username" class="form-control" placeholder="Ej. PixelMaster" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="reg-email">CORREO ELECTRÓNICO</label>
-                        <input type="email" id="reg-email" class="form-control" placeholder="usuario@retro.com" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="reg-password">CONTRASEÑA RETRO</label>
-                        <input type="password" id="reg-password" class="form-control" placeholder="Mínimo 6 caracteres" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="reg-discord">TAG DE DISCORD (OPCIONAL)</label>
-                        <input type="text" id="reg-discord" class="form-control" placeholder="Ej. usuario#1234">
-                    </div>
-                    <button type="submit" class="pixel-btn" style="width:100%; margin-top:15px; background-color: var(--color-pink-neon); color: #fff; border-color: #fff;">💾 REGISTRAR E INICIAR</button>
-                </form>
-
-                <div id="auth-feedback" class="auth-feedback-msg hidden"></div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Modal de Donaciones (Estilo Pixel Art Retro) -->
+    <!-- Modal de Donaciones -->
     <div id="donation-modal" class="modal hidden">
         <div class="modal-content pixel-box">
             <div class="modal-header">
@@ -260,7 +196,7 @@
                 <button class="close-modal-btn" id="close-donation-btn">&times;</button>
             </div>
             <div class="modal-body">
-                <p>Tu apoyo es fundamental para poder seguir alojando archivos pesados, mods raros y preservando la cultura retro.</p>
+                <p>Tu apoyo nos permite verificar y actualizar enlaces rotos diariamente sin publicidad invasiva.</p>
 
                 <div class="donation-methods">
                     <div class="donation-method-card">
@@ -287,17 +223,17 @@
                 </div>
 
                 <div class="donation-footer-note">
-                    ¡Gracias por ser parte de la resistencia retro! Recibirás una insignia exclusiva en Discord.
+                    ¡Gracias por apoyar la preservación digital retro!
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Modal para visualización de detalles del ítem / Descarga -->
+    <!-- Modal de Visualización de Enlaces de Descarga Externos -->
     <div id="download-modal" class="modal hidden">
         <div class="modal-content pixel-box">
             <div class="modal-header">
-                <h3 id="dl-title">Juego</h3>
+                <h3 id="dl-title">OBTENER ENLACES DE DESCARGA</h3>
                 <button class="close-modal-btn" id="dl-close">&times;</button>
             </div>
             <div class="modal-body">
@@ -311,23 +247,21 @@
                             <div><strong>Categoría:</strong> <span id="dl-category">Juegos</span></div>
                             <div><strong>Versión:</strong> <span id="dl-version">v1.0.0</span></div>
                             <div><strong>Tamaño:</strong> <span id="dl-size">1.2 GB</span></div>
-                            <div><strong>Valoración:</strong> <span id="dl-rating">⭐⭐⭐⭐⭐</span></div>
-                            <div><strong>Descargas:</strong> <span id="dl-downloads-count">124.5K</span></div>
+                            <div><strong>Estado Enlace:</strong> <span id="dl-status" class="neon-pink">✓ VERIFICADO Y ACTIVO</span></div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Sección del proceso de descarga simulada interactiva -->
-                <div class="download-simulation-box">
-                    <button id="start-download-btn" class="pixel-btn dl-action-btn">📥 INICIAR DESCARGA</button>
-                    <div id="progress-container" class="progress-container hidden">
-                        <div class="progress-bar-outer">
-                            <div id="progress-bar-inner" class="progress-bar-inner"></div>
-                        </div>
-                        <div id="progress-status-text">Conectando con el servidor de espejos retro... 0%</div>
-                    </div>
-                    <div id="download-complete-msg" class="download-success-msg hidden">
-                        ✓ ¡DESCARGA COMPLETADA! El instalador se ha guardado en tu sistema.
+                <!-- Sección con Espejos de Descarga Externa -->
+                <div class="external-mirrors-box">
+                    <h4 class="mirrors-box-title">▼ SELECCIONA TU SERVIDOR DE DESCARGA PREFERIDO ▼</h4>
+                    <p class="mirrors-subtext">Serás redirigido a la plataforma externa para descargar el archivo directamente.</p>
+
+                    <div class="mirrors-buttons-grid">
+                        <a href="#" id="link-mega" target="_blank" class="pixel-btn mirror-btn btn-mega">🔴 MEGA.NZ</a>
+                        <a href="#" id="link-mediafire" target="_blank" class="pixel-btn mirror-btn btn-mediafire">🔵 MEDIAFIRE</a>
+                        <a href="#" id="link-drive" target="_blank" class="pixel-btn mirror-btn btn-drive">🟢 GOOGLE DRIVE</a>
+                        <a href="#" id="link-direct" target="_blank" class="pixel-btn mirror-btn btn-direct">🟡 ENLACE DIRECTO</a>
                     </div>
                 </div>
             </div>

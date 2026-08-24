@@ -1,35 +1,15 @@
 -- ==========================================================================
 -- SCRIPT DE ESQUEMA DE BASE DE DATOS SQL PARA EL PROYECTO 'CH'
 -- ==========================================================================
--- Este archivo define las tablas lógicas requeridas para almacenar:
--- 1. Usuarios y Roles (Permisos de administradores, donantes, y usuarios comunes)
--- 2. Categorías principales y dinámicas (Juegos, Programas, Emuladores, etc.)
--- 3. Items de Contenido (Juegos, Mods, Herramientas, portadas, metadatos)
--- 4. Registro de Donaciones recibidas
+-- Este archivo define la estructura de datos relacional para el portal indexador:
+-- 1. Categorías principales y dinámicas (Juegos, Programas, Emuladores, Mods, etc.)
+-- 2. Items / Recursos (Enlaces externos de MEGA, MediaFire, Google Drive, Directo)
+-- 3. Marcas y Patrocinadores Publicitarios
+-- 4. Experiencias y Juegos de Roblox recomendados
+-- 5. Noticias y Comunicados del Editor CH
 -- ==========================================================================
 
--- Tabla de Roles de Usuario
-CREATE TABLE roles (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    nombre_rol VARCHAR(50) NOT NULL UNIQUE, -- 'admin', 'user', 'donator'
-    descripcion VARCHAR(255) NULL,
-    creado_en TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
-
--- Tabla de Usuarios (Comunes y Administradores)
-CREATE TABLE usuarios (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    username VARCHAR(50) NOT NULL UNIQUE,
-    email VARCHAR(100) NOT NULL UNIQUE,
-    password_hash VARCHAR(255) NOT NULL, -- Contraseña encriptada en el host (p. ej. bcrypt)
-    rol_id INT NOT NULL DEFAULT 2, -- Por defecto 'user' (Usuario Común)
-    discord_tag VARCHAR(50) NULL, -- Integración con Discord opcional para insignias
-    creado_en TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    actualizado_en TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-    FOREIGN KEY (rol_id) REFERENCES roles(id) ON DELETE RESTRICT
-);
-
--- Tabla de Categorías (Permite añadir categorías dinámicas creadas desde el panel)
+-- Tabla de Categorías (Permite creación dinámica desde el panel administrativo)
 CREATE TABLE categorias (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nombre VARCHAR(100) NOT NULL UNIQUE, -- 'JUEGOS', 'PROGRAMAS', 'EMULADORES'
@@ -38,7 +18,7 @@ CREATE TABLE categorias (
     creado_en TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
--- Tabla de Juegos y Programas (Items / Contenido)
+-- Tabla de Items / Recursos Indexados (Catálogo de Enlaces Externos)
 CREATE TABLE items (
     id INT AUTO_INCREMENT PRIMARY KEY,
     titulo VARCHAR(150) NOT NULL,
@@ -52,52 +32,68 @@ CREATE TABLE items (
     descripcion_corta VARCHAR(255) NOT NULL,
     descripcion_detallada TEXT NOT NULL,
     url_imagen VARCHAR(255) NOT NULL, -- URL de la portada pixel art
-    url_descarga VARCHAR(255) NOT NULL, -- URL del ejecutable/zip retro
-    es_destacado BOOLEAN NOT NULL DEFAULT FALSE, -- Destacado en pantalla de inicio
-    creado_por INT NOT NULL, -- ID del Admin/User que lo subió
+    -- Enlaces de Servidores/Espejos de Descarga Externa
+    url_mega VARCHAR(255) NULL,
+    url_mediafire VARCHAR(255) NULL,
+    url_drive VARCHAR(255) NULL,
+    url_directa VARCHAR(255) NULL,
+    es_destacado BOOLEAN NOT NULL DEFAULT FALSE,
     creado_en TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     actualizado_en TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-    FOREIGN KEY (categoria_id) REFERENCES categorias(id) ON DELETE CASCADE,
-    FOREIGN KEY (creado_por) REFERENCES usuarios(id) ON DELETE RESTRICT
+    FOREIGN KEY (categoria_id) REFERENCES categorias(id) ON DELETE CASCADE
 );
 
--- Tabla de Historial de Donaciones (Para control administrativo y desbloqueo de insignias)
-CREATE TABLE donaciones (
+-- Tabla de Publicidad y Patrocinios para Marcas
+CREATE TABLE publicidad_marcas (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    usuario_id INT NULL, -- NULL si es donación anónima
-    metodo VARCHAR(50) NOT NULL, -- 'bitcoin', 'paypal', 'patreon'
-    monto DECIMAL(10, 2) NOT NULL, -- Monto en USD
-    transaccion_hash VARCHAR(255) NULL, -- Hash de transacción cripto o id de pasarela
-    mensaje TEXT NULL, -- Mensaje de apoyo para mostrar
-    creado_en TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE SET NULL
+    nombre_marca VARCHAR(150) NOT NULL,
+    email_contacto VARCHAR(150) NOT NULL,
+    sitio_web VARCHAR(255) NULL,
+    paquete_plan VARCHAR(50) NOT NULL, -- 'PIXEL 8-BIT', 'NEON 16-BIT', 'ARCADE MASTER'
+    detalles_propuesta TEXT NOT NULL,
+    estado ENUM('pendiente', 'aprobado', 'rechazado') DEFAULT 'pendiente',
+    creado_en TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Tabla de Juegos y Experiencias Roblox Destacadas
+CREATE TABLE juegos_roblox (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    titulo VARCHAR(150) NOT NULL,
+    creador VARCHAR(100) NOT NULL,
+    jugadores_activos VARCHAR(50) NOT NULL, -- Ej. '14.2K'
+    porcentaje_likes VARCHAR(20) NOT NULL, -- Ej. '94%'
+    genero VARCHAR(50) NOT NULL,
+    url_imagen VARCHAR(255) NOT NULL,
+    descripcion TEXT NOT NULL,
+    url_roblox VARCHAR(255) NOT NULL,
+    creado_en TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Tabla de Noticias y Comunicados del Editor CH
+CREATE TABLE noticias (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    titulo VARCHAR(200) NOT NULL,
+    autor VARCHAR(100) NOT NULL DEFAULT 'Editor Jefe CH',
+    categoria_noticia VARCHAR(50) NOT NULL DEFAULT 'COMUNICADO OFICIAL',
+    contenido TEXT NOT NULL,
+    tags VARCHAR(255) NULL, -- Ej. 'Anuncio, Directorio, CH'
+    publicado_en TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
 -- ==========================================================================
--- REGISTROS DE PRUEBA / SEMILLAS DE BASE DE DATOS (SEED DATA)
+-- REGISTROS SEMILLA (SEED DATA)
 -- ==========================================================================
 
--- Insertar Roles
-INSERT INTO roles (id, nombre_rol, descripcion) VALUES
-(1, 'admin', 'Administrador con acceso total al panel de carga y edición'),
-(2, 'user', 'Usuario general que puede descargar, registrarse y donar'),
-(3, 'donator', 'Usuario que ha apoyado económicamente y tiene privilegios visuales');
-
--- Insertar Categorías iniciales
+-- Categorías
 INSERT INTO categorias (id, nombre, slug, descripcion) VALUES
 (1, 'JUEGOS', 'juegos', 'Videojuegos independientes, ROM hacks y modificaciones de títulos clásicos'),
 (2, 'PROGRAMAS', 'programas', 'Software utilitario, trackers de música de 8 bits y suites artísticas pixel art');
 
--- Insertar Usuario Administrador inicial (La contraseña es un hash de prueba para 'admin123')
-INSERT INTO usuarios (id, username, email, password_hash, rol_id, discord_tag) VALUES
-(1, 'AdminRetro', 'admin@ch.com', '$2b$12$6K/GidZ6Z/M74q9M6gX6re7U5Z5N4Y7K7v7S7H7O7G7e7T7C7H7O', 1, 'admin_ch#1337');
+-- Items con enlaces externos
+INSERT INTO items (id, titulo, slug, categoria_id, tipo, version, tamano_archivo, valoracion_inicial, descargas_conteo, descripcion_corta, descripcion_detallada, url_imagen, url_mega, url_mediafire, url_drive, url_directa, es_destacado) VALUES
+(1, 'Cyberpunk 2099', 'cyberpunk-2099', 1, 'game', 'v2.1.0', '124.5 MB', 5, 124500, 'Explora una ciudad neón llena de crimen.', 'Explora una ciudad neón llena de crimen y secretos.', 'https://picsum.photos/id/180/400/250', 'https://mega.nz', 'https://mediafire.com', 'https://drive.google.com', '#', TRUE),
+(2, 'Dragon Quest XXI', 'dragon-quest-xxi', 1, 'game', 'v1.3.2', '89.2 MB', 4, 89200, 'La épica saga de rol pixelado continúa.', 'La épica saga continúa. Recorridos por mazmorras y magia antigua.', 'https://picsum.photos/id/1025/400/250', 'https://mega.nz', 'https://mediafire.com', 'https://drive.google.com', '#', TRUE);
 
--- Insertar Usuario Común de prueba (La contraseña es un hash de prueba para 'usuario123')
-INSERT INTO usuarios (id, username, email, password_hash, rol_id, discord_tag) VALUES
-(2, 'PixelGamer', 'user@ch.com', '$2b$12$R6aY.eD06N4gW9M8t9b7O.3UuE2qG0v6P6a9F9e9D9i9N9j9S9O', 2, 'pixel_gamer#1995');
-
--- Insertar Registros de Contenido iniciales (Mismo contenido de app.js)
-INSERT INTO items (id, titulo, slug, categoria_id, tipo, version, tamano_archivo, valoracion_inicial, descargas_conteo, descripcion_corta, descripcion_detallada, url_imagen, url_descarga, es_destacado, creado_por) VALUES
-(1, 'Cyberpunk 2099', 'cyberpunk-2099', 1, 'game', 'v2.1.0', '124.5 MB', 5, 124500, 'Explora una ciudad neón llena de crimen.', 'Explora una ciudad neón llena de crimen y secretos. Edición completa con todos los DLC.', 'https://picsum.photos/id/180/400/250', '#', TRUE, 1),
-(2, 'Dragon Quest XXI', 'dragon-quest-xxi', 1, 'game', 'v1.3.2', '89.2 MB', 4, 89200, 'La épica saga de rol pixelado continúa.', 'La épica saga continúa. Recorridos por mazmorras, dragones y magia antigua.', 'https://picsum.photos/id/1025/400/250', '#', TRUE, 1),
-(5, 'Pixel Studio Suite', 'pixel-studio-suite', 2, 'tool', 'v9.4.0', '18.4 MB', 5, 312400, 'Suite de edición y creación pixel art.', 'Suite de edición y creación completa para artistas pixel art. Incluye capas y animación.', 'https://picsum.photos/id/250/400/250', '#', FALSE, 1);
+-- Noticias iniciales
+INSERT INTO noticias (id, titulo, autor, categoria_noticia, contenido, tags) VALUES
+(1, '¡NUEVA ETAPA EN CH! TRANSICIÓN A DIRECTORIO DE ENLACES VERIFICADOS', 'Editor Jefe CH', 'COMUNICADO OFICIAL', 'CH se transforma en un directorio con enlaces en MEGA, MediaFire y Drive.', 'Anuncio, Directorio, CH');

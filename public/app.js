@@ -3,18 +3,17 @@
  * LÓGICA DE NEGOCIO Y COMPORTAMIENTO INTERACTIVO DE FRONTEND (app.js)
  * ==========================================================================
  * Este archivo implementa:
- * 1. Base de datos simulada en memoria (títulos, categorías, tags, portadas pixeladas).
+ * 1. Base de datos simulada en memoria para juegos, mods y programas retro.
  * 2. Renderizado dinámico de tarjetas en cuadrícula (DESTACADOS, RECIÉN AGREGADOS).
  * 3. Buscador centralizado y dinámico en tiempo real (autocompletado/filtrado dinámico).
  * 4. Pestañas de filtrado rápido en buscador (TODO, JUEGOS, PROGS).
- * 5. Barra de categorías dinámicas dentro del menú hamburguesa que filtra el contenido sin recarga.
+ * 5. Categorías dinámicas dentro del menú hamburguesa que filtran el contenido sin recarga.
  * 6. Menú hamburguesa deslizable interactivo.
- * 7. Modales de Donaciones, Descarga (con simulador de progreso de 8 bits), y Autenticación.
- * 8. Simulación completa de Registro, Login y Comprobación de credenciales con la base de datos simulada.
+ * 7. Modales de Donaciones y Modal de Enlaces Externos de Descarga (MEGA, MediaFire, Google Drive, Direct Link).
  */
 
 // --------------------------------------------------------------------------
-// BASE DE DATOS LOCAL SIMULADA (Para Juegos Indie, Mods y Programas Retro)
+// BASE DE DATOS LOCAL SIMULADA (Catálogo de Enlaces a Juegos y Programas)
 // --------------------------------------------------------------------------
 const PORTAL_DATABASE = [
     {
@@ -26,11 +25,16 @@ const PORTAL_DATABASE = [
         size: "124.5 MB",
         rating: 5,
         downloads: "124.5K",
-        description: "Explora una ciudad neón llena de crimen y secretos cibernéticos. Edición de coleccionista completa con todos los DLC incluidos.",
+        description: "Explora una ciudad neón llena de crimen y secretos cibernéticos. Edición de coleccionista completa.",
         tags: ["RPG", "Open World", "Futurista"],
         image: "https://picsum.photos/id/180/400/250",
         featured: true,
-        created_at: "2026-08-01"
+        links: {
+            mega: "https://mega.nz",
+            mediafire: "https://mediafire.com",
+            drive: "https://drive.google.com",
+            direct: "#"
+        }
     },
     {
         id: 2,
@@ -41,11 +45,16 @@ const PORTAL_DATABASE = [
         size: "89.2 MB",
         rating: 4,
         downloads: "89.2K",
-        description: "La épica saga de rol pixelado continúa. Recorridos por mazmorras, dragones, espadas y magia antigua al estilo 16 bits.",
+        description: "La épica saga de rol pixelado continúa. Recorridos por mazmorras, dragones y magia antigua.",
         tags: ["RPG", "Pixel", "Aventura"],
         image: "https://picsum.photos/id/1025/400/250",
         featured: true,
-        created_at: "2026-08-05"
+        links: {
+            mega: "https://mega.nz",
+            mediafire: "https://mediafire.com",
+            drive: "https://drive.google.com",
+            direct: "#"
+        }
     },
     {
         id: 3,
@@ -56,11 +65,16 @@ const PORTAL_DATABASE = [
         size: "210.1 MB",
         rating: 5,
         downloads: "210.1K",
-        description: "El rey de los juegos de pelea regresa con gráficos pixelados impresionantes, combos dinámicos y 48 personajes elegibles.",
+        description: "El rey de los juegos de pelea regresa con gráficos pixelados impresionantes y 48 personajes elegibles.",
         tags: ["Peleas", "Arcade", "Multijugador"],
         image: "https://picsum.photos/id/1069/400/250",
         featured: true,
-        created_at: "2026-08-10"
+        links: {
+            mega: "https://mega.nz",
+            mediafire: "https://mediafire.com",
+            drive: "https://drive.google.com",
+            direct: "#"
+        }
     },
     {
         id: 4,
@@ -71,11 +85,16 @@ const PORTAL_DATABASE = [
         size: "55.7 MB",
         rating: 4,
         downloads: "55.7K",
-        description: "Mazmorra procedural infinita con muerte permanente (permadeath). Cada run es única y desafiante. ¿Podrás sobrevivir?",
+        description: "Mazmorra procedural infinita con muerte permanente (permadeath). Cada run es única y desafiante.",
         tags: ["Roguelike", "Pixel", "Indie"],
         image: "https://picsum.photos/id/1015/400/250",
         featured: true,
-        created_at: "2026-08-11"
+        links: {
+            mega: "https://mega.nz",
+            mediafire: "https://mediafire.com",
+            drive: "https://drive.google.com",
+            direct: "#"
+        }
     },
     {
         id: 5,
@@ -86,11 +105,16 @@ const PORTAL_DATABASE = [
         size: "18.4 MB",
         rating: 5,
         downloads: "312.4K",
-        description: "Suite de edición y creación completa para artistas pixel art. Incluye soporte de capas, animación por fotogramas y paletas NES.",
+        description: "Suite de edición y creación completa para artistas pixel art. Incluye capas y animación por fotogramas.",
         tags: ["Diseño", "Pixel Art", "Animacion"],
         image: "https://picsum.photos/id/250/400/250",
         featured: false,
-        created_at: "2026-08-12"
+        links: {
+            mega: "https://mega.nz",
+            mediafire: "https://mediafire.com",
+            drive: "https://drive.google.com",
+            direct: "#"
+        }
     },
     {
         id: 6,
@@ -101,11 +125,16 @@ const PORTAL_DATABASE = [
         size: "12.1 MB",
         rating: 4,
         downloads: "94.2K",
-        description: "Sintetizador digital y rastreador (tracker) de 8 canales para música chiptune. Emula chips clásicos como el SID y el Ricoh 2A03.",
+        description: "Sintetizador digital y rastreador (tracker) de 8 canales para música chiptune.",
         tags: ["Audio", "Musica", "Chiptune"],
         image: "https://picsum.photos/id/364/400/250",
         featured: false,
-        created_at: "2026-08-13"
+        links: {
+            mega: "https://mega.nz",
+            mediafire: "https://mediafire.com",
+            drive: "https://drive.google.com",
+            direct: "#"
+        }
     },
     {
         id: 7,
@@ -116,11 +145,16 @@ const PORTAL_DATABASE = [
         size: "8.9 MB",
         rating: 5,
         downloads: "185.0K",
-        description: "Herramienta definitiva para abrir, modificar y aplicar parches (IPS/BPS) a ROMs clásicas. Incluye visor hexadecimal incorporado.",
+        description: "Herramienta definitiva para abrir, modificar y aplicar parches a ROMs clásicas.",
         tags: ["Hacking", "ROMs", "Utilidad"],
         image: "https://picsum.photos/id/488/400/250",
         featured: false,
-        created_at: "2026-08-14"
+        links: {
+            mega: "https://mega.nz",
+            mediafire: "https://mediafire.com",
+            drive: "https://drive.google.com",
+            direct: "#"
+        }
     },
     {
         id: 8,
@@ -131,37 +165,32 @@ const PORTAL_DATABASE = [
         size: "6.5 MB",
         rating: 4,
         downloads: "62.3K",
-        description: "Extrae fácilmente spritesheets de tus juegos clásicos preferidos. Detecta automáticamente las transparencias y recorta los frames.",
+        description: "Extrae fácilmente spritesheets de tus juegos clásicos preferidos.",
         tags: ["Sprites", "Graficos", "Extractor"],
         image: "https://picsum.photos/id/1043/400/250",
         featured: false,
-        created_at: "2026-08-15"
+        links: {
+            mega: "https://mega.nz",
+            mediafire: "https://mediafire.com",
+            drive: "https://drive.google.com",
+            direct: "#"
+        }
     }
 ];
 
-// LISTADO DE CATEGORÍAS (Permite creación dinámica)
+// LISTADO DE CATEGORÍAS
 const CATEGORIES_DATABASE = ["JUEGOS", "PROGRAMAS"];
 
-// LISTADO DE USUARIOS REGISTRADOS EN MEMORIA (Para comprobación de Auth)
-const USERS_DATABASE = [
-    { username: "admin", password: "123", role: "ADMIN", email: "admin@ch.com" },
-    { username: "pixel", password: "123", role: "USER", email: "pixel@ch.com" }
-];
-
-// Variables de Estado de la Aplicación
+// Variables de Estado
 let currentSelectedCategory = "ALL";
 let currentSearchQuery = "";
 let currentSearchTypeFilter = "todo";
 let activeItemForDownload = null;
-let simulatedProgressInterval = null;
-let loggedInUser = null; // Guarda el usuario de la sesión actual
 
 // Elementos del DOM Cacheables
 const DOM = {
-    // Rejillas
     destacadosGrid: document.getElementById("destacados-grid"),
     recientesGrid: document.getElementById("recientes-grid"),
-    // Buscador
     searchInput: document.getElementById("main-search-input"),
     searchBtn: document.getElementById("search-action-btn"),
     searchSuggestions: document.getElementById("search-suggestions"),
@@ -170,51 +199,27 @@ const DOM = {
     countGames: document.getElementById("count-games"),
     countTools: document.getElementById("count-tools"),
     searchFilterTabs: document.querySelectorAll(".filter-tab"),
-    // Cajon Hamburguesa
+    // Drawer
     hamburgerDrawer: document.getElementById("hamburger-drawer"),
     openDrawerBtn: document.getElementById("open-drawer-btn"),
     closeDrawerBtn: document.getElementById("close-drawer-btn"),
     drawerCategoriesList: document.getElementById("drawer-categories-list"),
-    // Auth en Drawer
-    drawerAuthLoggedOut: document.getElementById("drawer-auth-logged-out"),
-    drawerAuthLoggedIn: document.getElementById("drawer-auth-logged-in"),
-    loggedUsername: document.getElementById("logged-username"),
-    loggedRole: document.getElementById("logged-role"),
-    openLoginModalBtn: document.getElementById("open-login-modal-btn"),
-    logoutBtn: document.getElementById("logout-btn"),
-    // Modales y botones de cierre
+    // Modales
     donationModal: document.getElementById("donation-modal"),
     downloadModal: document.getElementById("download-modal"),
-    authModal: document.getElementById("auth-modal"),
     closeDonationBtn: document.getElementById("close-donation-btn"),
-    closeAuthModalBtn: document.getElementById("close-auth-modal-btn"),
     dlCloseBtn: document.getElementById("dl-close"),
-    // Triggers de Donación
+    // Triggers Donación
     drawerDonateTrigger: document.getElementById("drawer-donate-trigger"),
-    footerDonateBtn: document.getElementById("footer-donate-btn"),
-    // Simulación descarga
-    startDownloadBtn: document.getElementById("start-download-btn"),
-    progressContainer: document.getElementById("progress-container"),
-    progressBarInner: document.getElementById("progress-bar-inner"),
-    progressStatusText: document.getElementById("progress-status-text"),
-    downloadCompleteMsg: document.getElementById("download-complete-msg"),
-    // Auth Modal Internos
-    tabLogin: document.getElementById("tab-login"),
-    tabRegister: document.getElementById("tab-register"),
-    loginForm: document.getElementById("login-form"),
-    registerForm: document.getElementById("register-form"),
-    authFeedback: document.getElementById("auth-feedback")
+    footerDonateBtn: document.getElementById("footer-donate-btn")
 };
 
-// --------------------------------------------------------------------------
-// INICIALIZACIÓN DE LA APLICACIÓN
-// --------------------------------------------------------------------------
 document.addEventListener("DOMContentLoaded", () => {
     initApp();
 });
 
 function initApp() {
-    // Cargar localStorage de categorías adicionales si existen
+    // Cargar categorías guardadas localmente
     const localCats = JSON.parse(localStorage.getItem("retro_categories") || "[]");
     localCats.forEach(cat => {
         if (!CATEGORIES_DATABASE.includes(cat)) {
@@ -222,30 +227,12 @@ function initApp() {
         }
     });
 
-    // Cargar localStorage de usuarios creados
-    const localUsers = JSON.parse(localStorage.getItem("retro_users") || "[]");
-    localUsers.forEach(user => {
-        if (!USERS_DATABASE.some(u => u.username.toLowerCase() === user.username.toLowerCase())) {
-            USERS_DATABASE.push(user);
-        }
-    });
-
-    // Comprobar si hay una sesión activa persistida
-    const sessionUser = JSON.parse(sessionStorage.getItem("retro_active_user") || "null");
-    if (sessionUser) {
-        loggedInUser = sessionUser;
-        updateUserSessionUI();
-    }
-
     renderCategoryButtons();
     updateCategoryAndSiteStats();
     renderContentGrids();
     setupEventListeners();
 }
 
-// --------------------------------------------------------------------------
-// ACTUALIZACIÓN DE ESTADÍSTICAS Y CATEGORÍAS
-// --------------------------------------------------------------------------
 function updateCategoryAndSiteStats() {
     const totalTitles = PORTAL_DATABASE.length;
     const totalGames = PORTAL_DATABASE.filter(item => item.category === "JUEGOS").length;
@@ -257,14 +244,9 @@ function updateCategoryAndSiteStats() {
     if (DOM.countTools) DOM.countTools.textContent = totalTools;
 }
 
-/**
- * Renderiza dinámicamente la lista de categorías en el menú hamburguesa.
- * Esto permite añadir categorías dinámicas desde el Panel de Administración.
- */
 function renderCategoryButtons() {
     if (!DOM.drawerCategoriesList) return;
 
-    // Crear lista de botones comenzando por "TODO"
     let listHTML = `<li><button class="category-btn ${currentSelectedCategory === 'ALL' ? 'active' : ''}" data-category="ALL">✦ TODO</button></li>`;
 
     CATEGORIES_DATABASE.forEach(cat => {
@@ -274,7 +256,6 @@ function renderCategoryButtons() {
 
     DOM.drawerCategoriesList.innerHTML = listHTML;
 
-    // Volver a enlazar los clicks en los botones generados
     const newCatBtns = DOM.drawerCategoriesList.querySelectorAll(".category-btn");
     newCatBtns.forEach(btn => {
         btn.addEventListener("click", () => {
@@ -286,17 +267,12 @@ function renderCategoryButtons() {
     });
 }
 
-// --------------------------------------------------------------------------
-// RENDERIZADO DINÁMICO DE TARJETAS (DOM Manipulation)
-// --------------------------------------------------------------------------
 function renderContentGrids() {
     const filteredData = PORTAL_DATABASE.filter(item => {
-        // 1. Filtrado por Categoría Lateral/Hamburguesa (JUEGOS, PROGRAMAS, o categorías nuevas)
         if (currentSelectedCategory !== "ALL" && item.category !== currentSelectedCategory) {
             return false;
         }
 
-        // 2. Filtrado por Pestaña de Búsqueda (todo, juegos, progs)
         if (currentSearchTypeFilter === "juegos" && item.category !== "JUEGOS") {
             return false;
         }
@@ -304,7 +280,6 @@ function renderContentGrids() {
             return false;
         }
 
-        // 3. Filtrado por texto en el buscador
         if (currentSearchQuery.trim() !== "") {
             const query = currentSearchQuery.toLowerCase();
             const matchTitle = item.title.toLowerCase().includes(query);
@@ -319,7 +294,6 @@ function renderContentGrids() {
     const destacados = filteredData.filter(item => item.featured === true);
     const recientes = filteredData.filter(item => item.featured === false);
 
-    // Renderizar DESTACADOS
     if (DOM.destacadosGrid) {
         if (destacados.length === 0) {
             DOM.destacadosGrid.innerHTML = `
@@ -332,7 +306,6 @@ function renderContentGrids() {
         }
     }
 
-    // Renderizar RECIÉN AGREGADOS
     if (DOM.recientesGrid) {
         if (recientes.length === 0) {
             DOM.recientesGrid.innerHTML = `
@@ -379,18 +352,13 @@ function createCardHTML(item) {
                 <div class="card-downloads">
                     <span>📥</span> ${item.downloads}
                 </div>
-                <button class="dl-btn" data-action-id="${item.id}">DESCARGAR</button>
+                <button class="dl-btn" data-action-id="${item.id}">OBTENER ENLACES</button>
             </div>
         </article>
     `;
 }
 
-// --------------------------------------------------------------------------
-// LÓGICA DE EVENTOS (Event Listeners)
-// --------------------------------------------------------------------------
 function setupEventListeners() {
-
-    // 1. Buscador Central Dinámico: Autocompletado y Filtrado en Tiempo Real
     if (DOM.searchInput) {
         DOM.searchInput.addEventListener("input", (e) => {
             currentSearchQuery = e.target.value;
@@ -409,9 +377,7 @@ function setupEventListeners() {
 
     if (DOM.searchBtn) {
         DOM.searchBtn.addEventListener("click", () => {
-            if (DOM.searchInput) {
-                currentSearchQuery = DOM.searchInput.value;
-            }
+            if (DOM.searchInput) currentSearchQuery = DOM.searchInput.value;
             hideSuggestions();
             renderContentGrids();
         });
@@ -423,7 +389,6 @@ function setupEventListeners() {
         }
     });
 
-    // 2. Pestañas de Filtro del Buscador (TODO, JUEGOS, PROGS)
     DOM.searchFilterTabs.forEach(tab => {
         tab.addEventListener("click", () => {
             DOM.searchFilterTabs.forEach(t => t.classList.remove("active"));
@@ -433,7 +398,6 @@ function setupEventListeners() {
         });
     });
 
-    // 3. Controladores del Menú Hamburguesa
     if (DOM.openDrawerBtn) {
         DOM.openDrawerBtn.addEventListener("click", () => {
             if (DOM.hamburgerDrawer) DOM.hamburgerDrawer.classList.remove("hidden");
@@ -446,7 +410,6 @@ function setupEventListeners() {
         });
     }
 
-    // 4. Triggers de Modales de Donaciones
     const openDonationModal = () => {
         if (DOM.donationModal) DOM.donationModal.classList.remove("hidden");
     };
@@ -454,7 +417,6 @@ function setupEventListeners() {
     if (DOM.drawerDonateTrigger) DOM.drawerDonateTrigger.addEventListener("click", openDonationModal);
     if (DOM.footerDonateBtn) DOM.footerDonateBtn.addEventListener("click", openDonationModal);
 
-    // 5. Botones de Cierre de Modales
     if (DOM.closeDonationBtn) {
         DOM.closeDonationBtn.addEventListener("click", () => {
             if (DOM.donationModal) DOM.donationModal.classList.add("hidden");
@@ -464,191 +426,25 @@ function setupEventListeners() {
     if (DOM.dlCloseBtn) {
         DOM.dlCloseBtn.addEventListener("click", () => {
             if (DOM.downloadModal) DOM.downloadModal.classList.add("hidden");
-            resetDownloadProgress();
         });
     }
 
-    if (DOM.closeAuthModalBtn) {
-        DOM.closeAuthModalBtn.addEventListener("click", () => {
-            if (DOM.authModal) DOM.authModal.classList.add("hidden");
-            clearAuthFeedback();
-        });
-    }
-
-    // Cerrar modales clicando fuera del recuadro
     window.addEventListener("click", (e) => {
         if (e.target === DOM.donationModal) DOM.donationModal.classList.add("hidden");
-        if (e.target === DOM.downloadModal) {
-            DOM.downloadModal.classList.add("hidden");
-            resetDownloadProgress();
-        }
-        if (e.target === DOM.authModal) {
-            DOM.authModal.classList.add("hidden");
-            clearAuthFeedback();
-        }
+        if (e.target === DOM.downloadModal) DOM.downloadModal.classList.add("hidden");
     });
-
-    // 6. Simulación de Descarga interactiva
-    if (DOM.startDownloadBtn) {
-        DOM.startDownloadBtn.addEventListener("click", () => {
-            startSimulatedDownload();
-        });
-    }
-
-    // 7. Modales de Autenticación (Login / Registro)
-    if (DOM.openLoginModalBtn) {
-        DOM.openLoginModalBtn.addEventListener("click", () => {
-            if (DOM.authModal) DOM.authModal.classList.remove("hidden");
-        });
-    }
-
-    if (DOM.logoutBtn) {
-        DOM.logoutBtn.addEventListener("click", () => {
-            loggedInUser = null;
-            sessionStorage.removeItem("retro_active_user");
-            updateUserSessionUI();
-        });
-    }
-
-    // Intercambio de Pestañas en Auth Modal
-    if (DOM.tabLogin && DOM.tabRegister) {
-        DOM.tabLogin.addEventListener("click", () => {
-            DOM.tabLogin.classList.add("active");
-            DOM.tabRegister.classList.remove("active");
-            if (DOM.loginForm) DOM.loginForm.classList.remove("hidden");
-            if (DOM.registerForm) DOM.registerForm.classList.add("hidden");
-            clearAuthFeedback();
-        });
-
-        DOM.tabRegister.addEventListener("click", () => {
-            DOM.tabRegister.classList.add("active");
-            DOM.tabLogin.classList.remove("active");
-            if (DOM.registerForm) DOM.registerForm.classList.remove("hidden");
-            if (DOM.loginForm) DOM.loginForm.classList.add("hidden");
-            clearAuthFeedback();
-        });
-    }
-
-    // Envío del Formulario de Inicio de Sesión (Login)
-    if (DOM.loginForm) {
-        DOM.loginForm.addEventListener("submit", (e) => {
-            e.preventDefault();
-            const usernameInput = document.getElementById("login-username").value.trim();
-            const passwordInput = document.getElementById("login-password").value;
-
-            // COMPROBACIÓN CONTRA LA BASE DE DATOS
-            const userMatch = USERS_DATABASE.find(user =>
-                user.username.toLowerCase() === usernameInput.toLowerCase() &&
-                user.password === passwordInput
-            );
-
-            if (userMatch) {
-                loggedInUser = userMatch;
-                sessionStorage.setItem("retro_active_user", JSON.stringify(userMatch));
-
-                showAuthFeedback("¡CONEXIÓN ESTABLECIDA! Bienvenido de vuelta.", true);
-
-                setTimeout(() => {
-                    if (DOM.authModal) DOM.authModal.classList.add("hidden");
-                    updateUserSessionUI();
-                    clearAuthFeedback();
-                }, 1500);
-            } else {
-                showAuthFeedback("FALLO DE COMPROBACIÓN: Usuario o contraseña incorrectos.", false);
-            }
-        });
-    }
-
-    // Envío del Formulario de Registro (Creación de usuario)
-    if (DOM.registerForm) {
-        DOM.registerForm.addEventListener("submit", (e) => {
-            e.preventDefault();
-            const usernameInput = document.getElementById("reg-username").value.trim();
-            const emailInput = document.getElementById("reg-email").value.trim();
-            const passwordInput = document.getElementById("reg-password").value;
-            const discordInput = document.getElementById("reg-discord").value.trim();
-
-            if (passwordInput.length < 6) {
-                showAuthFeedback("REGISTRO RECHAZADO: La contraseña requiere mínimo 6 caracteres.", false);
-                return;
-            }
-
-            // Validar que el usuario no exista previamente
-            const exists = USERS_DATABASE.some(user => user.username.toLowerCase() === usernameInput.toLowerCase());
-            if (exists) {
-                showAuthFeedback("ERROR: Ese nombre de usuario ya está registrado en el host.", false);
-                return;
-            }
-
-            // CREAR Y REGISTRAR EL NUEVO USUARIO
-            const newUser = {
-                username: usernameInput,
-                password: passwordInput,
-                email: emailInput,
-                role: "USER",
-                discord: discordInput
-            };
-
-            // Guardar en la base de datos temporal de memoria
-            USERS_DATABASE.push(newUser);
-
-            // Persistir localmente en localStorage para conservar los datos si recarga
-            const localUsers = JSON.parse(localStorage.getItem("retro_users") || "[]");
-            localUsers.push(newUser);
-            localStorage.setItem("retro_users", JSON.stringify(localUsers));
-
-            // Logear automáticamente al usuario recién registrado
-            loggedInUser = newUser;
-            sessionStorage.setItem("retro_active_user", JSON.stringify(newUser));
-
-            showAuthFeedback("¡REGISTRO COMPLETADO! Datos volcados en la base de datos.", true);
-
-            setTimeout(() => {
-                if (DOM.authModal) DOM.authModal.classList.add("hidden");
-                updateUserSessionUI();
-                clearAuthFeedback();
-                // Limpiar formulario
-                DOM.registerForm.reset();
-            }, 1800);
-        });
-    }
 }
 
 function setupCardDownloadButtons() {
     const downloadBtns = document.querySelectorAll(".dl-btn");
     downloadBtns.forEach(btn => {
-        btn.addEventListener("click", (e) => {
+        btn.addEventListener("click", () => {
             const itemId = parseInt(btn.getAttribute("data-action-id"));
             openDownloadModal(itemId);
         });
     });
 }
 
-// --------------------------------------------------------------------------
-// ACTUALIZACIÓN DE UI DE SESIÓN DE USUARIO
-// --------------------------------------------------------------------------
-function updateUserSessionUI() {
-    if (loggedInUser) {
-        // Mostrar panel logeado
-        if (DOM.drawerAuthLoggedOut) DOM.drawerAuthLoggedOut.classList.add("hidden");
-        if (DOM.drawerAuthLoggedIn) DOM.drawerAuthLoggedIn.classList.remove("hidden");
-
-        if (DOM.loggedUsername) DOM.loggedUsername.textContent = loggedInUser.username;
-        if (DOM.loggedRole) {
-            DOM.loggedRole.textContent = loggedInUser.role;
-            DOM.loggedRole.style.backgroundColor = loggedInUser.role === "ADMIN" ? "#ffd700" : "var(--color-pink-neon)";
-            DOM.loggedRole.style.color = loggedInUser.role === "ADMIN" ? "#000" : "#fff";
-        }
-    } else {
-        // Mostrar panel deslogeado
-        if (DOM.drawerAuthLoggedOut) DOM.drawerAuthLoggedOut.classList.remove("hidden");
-        if (DOM.drawerAuthLoggedIn) DOM.drawerAuthLoggedIn.classList.add("hidden");
-    }
-}
-
-// --------------------------------------------------------------------------
-// SUGERENCIAS DE BÚSQUEDA DINÁMICA (Autocompletado)
-// --------------------------------------------------------------------------
 function showSearchSuggestions(query) {
     if (!DOM.searchSuggestions) return;
 
@@ -667,7 +463,7 @@ function showSearchSuggestions(query) {
     if (matches.length === 0) {
         DOM.searchSuggestions.innerHTML = `
             <div class="suggestion-item" style="color: var(--color-text-gray); cursor: default;">
-                <span>No hay coincidencias retro...</span>
+                <span>No hay coincidencias en el catálogo...</span>
             </div>
         `;
     } else {
@@ -703,9 +499,6 @@ function hideSuggestions() {
     }
 }
 
-// --------------------------------------------------------------------------
-// VENTANAS MODALES E INTERACCIONES DE DESCARGA
-// --------------------------------------------------------------------------
 function openDownloadModal(id) {
     const item = PORTAL_DATABASE.find(x => x.id === id);
     if (!item) return;
@@ -718,94 +511,26 @@ function openDownloadModal(id) {
     const dlCategory = document.getElementById("dl-category");
     const dlVersion = document.getElementById("dl-version");
     const dlSize = document.getElementById("dl-size");
-    const dlRating = document.getElementById("dl-rating");
-    const dlDownloadsCount = document.getElementById("dl-downloads-count");
 
-    if (dlTitle) dlTitle.textContent = `📥 DESCARGAR: ${item.title}`;
+    const linkMega = document.getElementById("link-mega");
+    const linkMediafire = document.getElementById("link-mediafire");
+    const linkDrive = document.getElementById("link-drive");
+    const linkDirect = document.getElementById("link-direct");
+
+    if (dlTitle) dlTitle.textContent = `📥 ENLACES EXTERNOS: ${item.title}`;
     if (dlImage) dlImage.src = item.image;
     if (dlDesc) dlDesc.textContent = item.description;
     if (dlCategory) dlCategory.textContent = item.category;
     if (dlVersion) dlVersion.textContent = item.version;
     if (dlSize) dlSize.textContent = item.size;
-    if (dlRating) dlRating.textContent = "⭐".repeat(item.rating) + "☆".repeat(5 - item.rating);
-    if (dlDownloadsCount) dlDownloadsCount.textContent = item.downloads;
 
-    resetDownloadProgress();
+    // Asignar URLs a los botones de espejo
+    if (linkMega) linkMega.href = item.links.mega || "#";
+    if (linkMediafire) linkMediafire.href = item.links.mediafire || "#";
+    if (linkDrive) linkDrive.href = item.links.drive || "#";
+    if (linkDirect) linkDirect.href = item.links.direct || "#";
 
     if (DOM.downloadModal) {
         DOM.downloadModal.classList.remove("hidden");
-    }
-}
-
-function resetDownloadProgress() {
-    if (simulatedProgressInterval) {
-        clearInterval(simulatedProgressInterval);
-        simulatedProgressInterval = null;
-    }
-
-    if (DOM.startDownloadBtn) DOM.startDownloadBtn.classList.remove("hidden");
-    if (DOM.progressContainer) DOM.progressContainer.classList.add("hidden");
-    if (DOM.progressBarInner) DOM.progressBarInner.style.width = "0%";
-    if (DOM.progressStatusText) DOM.progressStatusText.textContent = "Conectando con el servidor de espejos retro... 0%";
-    if (DOM.downloadCompleteMsg) DOM.downloadCompleteMsg.classList.add("hidden");
-}
-
-function startSimulatedDownload() {
-    if (!activeItemForDownload) return;
-
-    if (DOM.startDownloadBtn) DOM.startDownloadBtn.classList.add("hidden");
-    if (DOM.progressContainer) DOM.progressContainer.classList.remove("hidden");
-
-    let progress = 0;
-    const stages = [
-        "Negociando protocolo con el host...",
-        "Descargando bloques de cabecera...",
-        "Descomprimiendo archivos de recursos...",
-        "Extrayendo ejecutables retro de 16 bits...",
-        "Verificando checksum SHA-256..."
-    ];
-
-    simulatedProgressInterval = setInterval(() => {
-        progress += Math.floor(Math.random() * 8) + 4;
-
-        if (progress >= 100) {
-            progress = 100;
-            clearInterval(simulatedProgressInterval);
-            simulatedProgressInterval = null;
-
-            if (DOM.progressBarInner) DOM.progressBarInner.style.width = "100%";
-            if (DOM.progressStatusText) DOM.progressStatusText.textContent = "✓ ¡Listo para jugar!";
-            if (DOM.downloadCompleteMsg) DOM.downloadCompleteMsg.classList.remove("hidden");
-        } else {
-            if (DOM.progressBarInner) DOM.progressBarInner.style.width = `${progress}%`;
-
-            const currentStageIndex = Math.floor((progress / 100) * stages.length);
-            const statusText = stages[currentStageIndex] || "Descargando...";
-            if (DOM.progressStatusText) {
-                DOM.progressStatusText.textContent = `${statusText} ${progress}%`;
-            }
-        }
-    }, 150);
-}
-
-// --------------------------------------------------------------------------
-// MÉTODOS DE FEEDBACK DE AUTENTICACIÓN
-// --------------------------------------------------------------------------
-function showAuthFeedback(message, isSuccess = false) {
-    if (!DOM.authFeedback) return;
-    DOM.authFeedback.textContent = message;
-    DOM.authFeedback.classList.remove("hidden");
-    if (isSuccess) {
-        DOM.authFeedback.classList.add("success");
-    } else {
-        DOM.authFeedback.classList.remove("success");
-    }
-}
-
-function clearAuthFeedback() {
-    if (DOM.authFeedback) {
-        DOM.authFeedback.classList.add("hidden");
-        DOM.authFeedback.textContent = "";
-        DOM.authFeedback.classList.remove("success");
     }
 }
