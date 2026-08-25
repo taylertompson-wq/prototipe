@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CH Portal Retro - Biblioteca, Reseñas y Avisos</title>
+    <!-- Tipografías Pixel Art de Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+    <!-- Estilos CSS unificados y simplificados -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Contenedor Principal Arcade -->
+    <div class="arcade-container">
+
+        <!-- Encabezado (Header): Logotipo a la izquierda y Navegación directa a la derecha -->
+        <header class="main-header">
+            <div class="logo-area">
+                <a href="#biblioteca" class="logo-link">
+                    <div class="pixel-logo-wrapper">
+                        <span class="pixel-logo-icon">🕹️</span>
+                        <div class="logo-text">
+                            <span class="logo-title">CH</span>
+                            <span class="logo-subtitle">★ PORTAL RETRO ★</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Navegación simple por anclas sin menús pesados -->
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html" class="nav-link">📚 BIBLIOTECA</a></li>
+                    <li><a href="resenas.html" class="nav-link active">📝 RESEÑAS</a></li>
+                    <li><a href="avisos.html" class="nav-link">📰 AVISOS</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- Buscador Central Dinámico (Filtra la Biblioteca en tiempo real) -->
+        <section class="search-section">
+            <div class="search-outer-box">
+                <div class="search-label">▼ BUSCAR EN LA BIBLIOTECA ▼</div>
+                <div class="search-input-field-container">
+                    <input type="text" id="main-search-input" placeholder="Escribe el nombre del juego, programa o etiqueta..." autocomplete="off">
+                    <button id="search-action-btn" class="pixel-btn">🔍 BUSCAR</button>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================================================================= -->
+        <!-- SECCIÓN 2: 📝 RESEÑAS (Roblox, Minecraft, Discord, etc.)        -->
+        <!-- ================================================================= -->
+        <section id="resenas" class="portal-section">
+            <h2 class="section-title"><span class="title-decor">■</span> 📝 RESEÑAS Y EXPERIENCIAS DESTACADAS</h2>
+            <p class="section-description">Análisis y recomendaciones del editor sobre mapas de Roblox, servidores de Minecraft y experiencias digitales.</p>
+
+            <div class="pixel-grid" id="resenas-grid">
+                <!-- Se renderiza dinámicamente desde app.js con la misma estructura visual de tarjetas -->
+            </div>
+        </section>
+
+        <!-- Sección de Enlaces y Apoyo en el Footer -->
+        <div class="footer-widgets-grid">
+            <!-- Redes Sociales -->
+            <div class="sidebar-box">
+                <div class="sidebar-box-title">⁝ REDES SOCIALES</div>
+                <div class="sidebar-box-content socials-content">
+                    <a href="https://discord.gg" target="_blank" rel="noopener noreferrer" class="social-link btn-discord"><span>💬</span> DISCORD</a>
+                    <a href="https://telegram.org" target="_blank" rel="noopener noreferrer" class="social-link btn-telegram"><span>✈️</span> TELEGRAM</a>
+                    <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="social-link btn-youtube"><span>▶</span> YOUTUBE</a>
+                    <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" class="social-link btn-twitter"><span>🐦</span> TWITTER / X</a>
+                </div>
+            </div>
+
+            <!-- Apoya el Proyecto / Donar -->
+            <div class="sidebar-box highlight-box">
+                <div class="sidebar-box-title">▲ APOYA EL PROYECTO</div>
+                <div class="sidebar-box-content donation-content">
+                    <p class="donate-text">Ayúdanos a mantener los servidores retro activos y libres de publicidad comercial.</p>
+                    <button id="donation-trigger" class="pixel-btn donate-btn">💖 DONAR AHORA</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pie de Página (Footer) -->
+        <footer class="main-footer">
+            <p>© 2026 CH PORTAL RETRO. BIBLIOTECA, RESEÑAS Y AVISOS INDIE.</p>
+            <p class="footer-disclaimer">Página 100% estática. Sin servidor, sin cookies invasivas y de carga ultra-rápida.</p>
+        </footer>
+
+    </div> <!-- Fin .arcade-container -->
+
+    <!-- ===================================================================== -->
+    <!-- MODAL REUTILIZABLE DE DONACIONES                                      -->
+    <!-- ===================================================================== -->
+    <div id="donation-modal" class="modal hidden">
+        <div class="modal-content pixel-box">
+            <div class="modal-header">
+                <h3>💖 APOYA EL PROYECTO RETRO</h3>
+                <button class="close-modal-btn" id="close-donation-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Tu apoyo es fundamental para poder seguir alojando archivos pesados, mods raros y preservando la cultura retro.</p>
+
+                <div class="donation-methods">
+                    <div class="donation-method-card">
+                        <span class="method-icon">☕</span>
+                        <div class="method-info">
+                            <strong>Ko-fi / PayPal:</strong>
+                            <a href="https://ko-fi.com" target="_blank" rel="noopener noreferrer" class="pixel-link">ko-fi.com/ch_retro</a>
+                        </div>
+                    </div>
+                    <div class="donation-method-card">
+                        <span class="method-icon">💳</span>
+                        <div class="method-info">
+                            <strong>Patreon:</strong>
+                            <a href="https://patreon.com" target="_blank" rel="noopener noreferrer" class="pixel-link">patreon.com/ch_retro</a>
+                        </div>
+                    </div>
+                    <div class="donation-method-card">
+                        <span class="method-icon">₿</span>
+                        <div class="method-info">
+                            <strong>Bitcoin:</strong>
+                            <span class="bitcoin-address">1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="donation-footer-note">
+                    ⭐ ¡Gracias por ser parte de la resistencia retro! Recibirás una insignia exclusiva en Discord.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL REUTILIZABLE DE DESCARGAS                                       -->
+    <!-- ===================================================================== -->
+    <div id="download-modal" class="modal hidden">
+        <div class="modal-content pixel-box">
+            <div class="modal-header">
+                <h3 id="modal-item-title">📥 OPCIONES DE DESCARGA</h3>
+                <button class="close-modal-btn" id="dl-close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="modal-subtitle">Selecciona el servidor o espejo externo desde el cual deseas descargar el archivo:</p>
+
+                <div class="mirrors-buttons-grid">
+                    <a href="#" id="link-mediafire" target="_blank" rel="noopener noreferrer" class="pixel-btn mirror-btn btn-mediafire">🔵 MEDIAFIRE</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Carga del archivo de datos y lógica Javascript -->
+    <script src="app.js"></script>
+</body>
+</html>
