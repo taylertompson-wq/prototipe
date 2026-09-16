@@ -3,25 +3,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CH Portal Retro - Biblioteca, Reseñas y Avisos</title>
+    <title>CH Portal Retro - Juegos Flash</title>
     <!-- Tipografías Pixel Art de Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
-    <!-- Estilos CSS unificados y simplificados -->
+    <!-- Estilos CSS unificados -->
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
+    <!-- Overlay de Filtro CRT Monitor Retro -->
+    <div class="crt-overlay"></div>
+
     <!-- Contenedor Principal Arcade -->
     <div class="arcade-container">
 
-        <!-- Encabezado (Header): Logotipo a la izquierda y Navegación directa a la derecha -->
+        <!-- Encabezado (Header) -->
         <header class="main-header">
             <div class="logo-area">
-                <a href="#biblioteca" class="logo-link">
+                <a href="index.html" class="logo-link">
                     <div class="pixel-logo-wrapper">
-                        <span class="pixel-logo-icon">🕹️</span>
+                        <span class="pixel-logo-icon">
+                            <img src="img/D950773.png" alt="Logo CH" style="width: 70px; height:70px;">
+                        </span>
                         <div class="logo-text">
                             <span class="logo-title">CH</span>
                             <span class="logo-subtitle">★ PORTAL RETRO ★</span>
@@ -30,56 +35,55 @@
                 </a>
             </div>
 
-            <!-- Navegación simple por anclas sin menús pesados -->
             <nav class="main-nav">
                 <ul>
                     <li><a href="index.html" class="nav-link">📚 BIBLIOTECA</a></li>
-                    <li><a href="resenas.html" class="nav-link active">📝 RESEÑAS</a></li>
-                    <li><a href="avisos.html" class="nav-link">📰 AVISOS</a></li>
+                    <li><a href="flash.html" class="nav-link active">⚡ FLASH</a></li>
+                    <li><a href="roblox.html" class="nav-link">🤖 ROBLOX</a></li>
+                    <li><a href="app.html" class="nav-link">🛠️ APPS</a></li>
+                    <li><a href="comunidad.html" class="nav-link">🌐 COMUNIDADES</a></li>
+                    <li><a href="ch.html" class="nav-link">🕹️ CH</a></li>
                 </ul>
             </nav>
         </header>
 
-        <!-- Buscador Central Dinámico (Filtra la Biblioteca en tiempo real) -->
+        <!-- Buscador Central Dinámico -->
         <section class="search-section">
             <div class="search-outer-box">
-                <div class="search-label">▼ BUSCAR EN LA BIBLIOTECA ▼</div>
+                <div class="search-label">▼ BUSCAR JUEGOS FLASH ▼</div>
                 <div class="search-input-field-container">
-                    <input type="text" id="main-search-input" placeholder="Escribe el nombre del juego, programa o etiqueta..." autocomplete="off">
+                    <input type="text" id="main-search-input" placeholder="Buscar juego Flash por título, género o etiqueta..." autocomplete="off">
                     <button id="search-action-btn" class="pixel-btn">🔍 BUSCAR</button>
                 </div>
             </div>
         </section>
 
+        <!-- SECCIÓN FLASH -->
+        <section id="flash" class="portal-section">
+            <h2 class="section-title"><span class="title-decor">■</span> ⚡ COLECCIÓN DE JUEGOS FLASH</h2>
+            <p class="section-description">Revive los mejores clásicos de la era Flash para jugar directamente o descargar preservados.</p>
 
-        <!-- ================================================================= -->
-        <!-- SECCIÓN 2: 📝 RESEÑAS (Roblox, Minecraft, Discord, etc.)        -->
-        <!-- ================================================================= -->
-        <section id="resenas" class="portal-section">
-            <h2 class="section-title"><span class="title-decor">■</span> 📝 RESEÑAS Y EXPERIENCIAS DESTACADAS</h2>
-            <p class="section-description">Análisis y recomendaciones del editor sobre mapas de Roblox, servidores de Minecraft y experiencias digitales.</p>
-
-            <div class="pixel-grid" id="resenas-grid">
-                <!-- Se renderiza dinámicamente desde app.js con la misma estructura visual de tarjetas -->
+            <div class="grid-section">
+                <div class="pixel-grid" id="flash-grid">
+                    <!-- Se renderiza dinámicamente desde app.js -->
+                </div>
             </div>
         </section>
 
         <!-- Sección de Enlaces y Apoyo en el Footer -->
         <div class="footer-widgets-grid">
-            <!-- Redes Sociales -->
             <div class="sidebar-box">
-                <div class="sidebar-box-title">⁝ REDES SOCIALES</div>
+                <div class="sidebar-box-title">⁝ REDES SOCIALES & COMUNIDAD</div>
                 <div class="sidebar-box-content socials-content">
-                    <a href="https://discord.gg" target="_blank" rel="noopener noreferrer" class="social-link btn-discord"><span>💬</span> DISCORD</a>
+                    <a href="https://discord.gg/EZRuNKCbJ" target="_blank" rel="noopener noreferrer" class="social-link btn-discord"><span>💬</span> DISCORD</a>
                     <a href="https://telegram.org" target="_blank" rel="noopener noreferrer" class="social-link btn-telegram"><span>✈️</span> TELEGRAM</a>
                     <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="social-link btn-youtube"><span>▶</span> YOUTUBE</a>
                     <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" class="social-link btn-twitter"><span>🐦</span> TWITTER / X</a>
                 </div>
             </div>
 
-            <!-- Apoya el Proyecto / Donar -->
             <div class="sidebar-box highlight-box">
-                <div class="sidebar-box-title">▲ APOYA EL PROYECTO</div>
+                <div class="sidebar-box-title">▲ APOYA EL PROYECTO RETRO</div>
                 <div class="sidebar-box-content donation-content">
                     <p class="donate-text">Ayúdanos a mantener los servidores retro activos y libres de publicidad comercial.</p>
                     <button id="donation-trigger" class="pixel-btn donate-btn">💖 DONAR AHORA</button>
@@ -87,17 +91,14 @@
             </div>
         </div>
 
-        <!-- Pie de Página (Footer) -->
         <footer class="main-footer">
-            <p>© 2026 CH PORTAL RETRO. BIBLIOTECA, RESEÑAS Y AVISOS INDIE.</p>
+            <p>© 2026 CH PORTAL RETRO. BIBLIOTECA, RESEÑAS Y ARCHIVOS INDIE.</p>
             <p class="footer-disclaimer">Página 100% estática. Sin servidor, sin cookies invasivas y de carga ultra-rápida.</p>
         </footer>
 
-    </div> <!-- Fin .arcade-container -->
+    </div>
 
-    <!-- ===================================================================== -->
-    <!-- MODAL REUTILIZABLE DE DONACIONES                                      -->
-    <!-- ===================================================================== -->
+    <!-- MODAL REUTILIZABLE DE DONACIONES -->
     <div id="donation-modal" class="modal hidden">
         <div class="modal-content pixel-box">
             <div class="modal-header">
@@ -106,7 +107,6 @@
             </div>
             <div class="modal-body">
                 <p>Tu apoyo es fundamental para poder seguir alojando archivos pesados, mods raros y preservando la cultura retro.</p>
-
                 <div class="donation-methods">
                     <div class="donation-method-card">
                         <span class="method-icon">☕</span>
@@ -130,34 +130,26 @@
                         </div>
                     </div>
                 </div>
-
                 <div class="donation-footer-note">
-                    ⭐ ¡Gracias por ser parte de la resistencia retro! Recibirás una insignia exclusiva en Discord.
+                    ⭐ ¡Gracias por ser parte de la resistencia retro!
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- ===================================================================== -->
-    <!-- MODAL REUTILIZABLE DE DESCARGAS                                       -->
-    <!-- ===================================================================== -->
+    <!-- MODAL REUTILIZABLE DETALLADO DE DESCARGA -->
     <div id="download-modal" class="modal hidden">
-        <div class="modal-content pixel-box">
+        <div class="modal-content pixel-box modal-large">
             <div class="modal-header">
-                <h3 id="modal-item-title">📥 OPCIONES DE DESCARGA</h3>
+                <h3 id="modal-item-title">DETAILS</h3>
                 <button class="close-modal-btn" id="dl-close-btn">&times;</button>
             </div>
-            <div class="modal-body">
-                <p class="modal-subtitle">Selecciona el servidor o espejo externo desde el cual deseas descargar el archivo:</p>
-
-                <div class="mirrors-buttons-grid">
-                    <a href="#" id="link-mediafire" target="_blank" rel="noopener noreferrer" class="pixel-btn mirror-btn btn-mediafire">🔵 MEDIAFIRE</a>
-                </div>
+            <div class="modal-body" id="modal-detail-body">
+                <!-- Se genera dinámicamente desde app.js -->
             </div>
         </div>
     </div>
 
-    <!-- Carga del archivo de datos y lógica Javascript -->
     <script src="app.js"></script>
 </body>
 </html>

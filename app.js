@@ -2,36 +2,41 @@
  * ==========================================================================
  * CH PORTAL RETRO - LÓGICA Y DATOS ESTÁTICOS (app.js)
  * ==========================================================================
- * Este archivo contiene los 3 arrays de datos estáticos fácilmente editables:
- * 1. BIBLIOTECA: Juegos y programas con sus respectivos enlaces de descarga.
- * 2. RESENAS: Análisis de experiencias en Roblox, Minecraft, Discord, etc.
- * 3. AVISOS: Comunicados y noticias del editor (foro simple estático).
+ * Este archivo contiene los arrays de datos estáticos para las 5 secciones:
+ * 1. BIBLIOTECA: Catálogo general de juegos y software retro.
+ * 2. FLASH: Juegos de la era Flash para jugar o descargar.
+ * 3. ROBLOX: Experiencias, mapas, scripts y elementos de Roblox.
+ * 4. APP: Aplicaciones y herramientas de uso cotidiano (diseño, audio, etc.).
+ * 5. COMUNIDAD: Servidores de Discord, alianzas y proyectos independientes.
  *
- * Además, contiene las funciones de renderizado, búsqueda en tiempo real y modal reutilizable.
+ * Además, incluye el renderizado modular, buscador y el modal detallado de descarga.
  */
 
 // ==========================================================================
-// 1. BIBLIOTECA DE APPS (Juegos y Programas)
+// 1. DATOS ESTÁTICOS DE LAS SECCIONES
 // ==========================================================================
+
+// BIBLIOTECA GENERAL DE JUEGOS Y PROGRAMAS
 const BIBLIOTECA = [
     {
         id: 1,
         title: "Angry Goy 1 CYBERNAZI",
         category: "JUEGOS",
         version: "v1.5.2",
-        size: "20-60 MB.",
+        size: "20-60 MB",
         rating: 5,
-        downloads: "#",
-        description: "Angry Goy (también conocido como Angry Goy: The Ethnic Cleansing Video Game) es un videojuego independiente de desplazamiento lateral de temática neonazi lanzado en enero de 2017 por Wheel Maker Studios.",
-        caracteristicas: "Es un juego de acción de estilo arcade en 2D con avance lateral (side-scrolling).",
-        graficos: "Emplea una estética pixelada de baja resolución que emula los sistemas de 8 y 16 bits.",
-        sonora: "Utiliza música de estilo fashwave (una variante del synthwave electrónico con temáticas nacionalistas y de ultraderecha).",
-        distribucion: "Fue lanzado originalmente como un software gratuito (freeware)",
-        tags: ["RPG", "Open World", "Futurista"],
+        downloads: "12.4K",
+        description: "Angry Goy es un videojuego independiente de desplazamiento lateral de estilo retro arcade en 2D lanzado por Wheel Maker Studios.",
+        caracteristicas: "Acción de estilo arcade en 2D con avance lateral (side-scrolling) y ritmo rápido.",
+        graficos: "Estética pixelada de 16-bits neón de alta fidelidad.",
+        sonora: "Banda sonora estilo synthwave / fashwave chiptune de ritmo frenético.",
+        tags: ["Arcade", "Pixel Art", "Side-Scroller"],
         image: "img/angry_goy_1_cybernazi.png",
+        screenshots: ["img/angry_goy_1_cybernazi.png", "img/angry_goy_2_cybernazi.jpg"],
         featured: true,
         links: {
-            mediafire: "https://www.mediafire.com/file/v0hyg5prtjeykcj/Angry_Goy_1_Cybernazy.rar/file",
+            pc: "https://www.mediafire.com/file/v0hyg5prtjeykcj/Angry_Goy_1_Cybernazy.rar/file",
+            android: null
         }
     },
     {
@@ -41,320 +46,374 @@ const BIBLIOTECA = [
         version: "v1.3.2",
         size: "89.2 MB",
         rating: 4,
-        downloads: "#",
-        description: "El juego está diseñado con una temática explícitamente racista, antisemita y homofóbica",
-        tags: ["RPG", "Pixel", "Aventura"],
+        downloads: "8.9K",
+        description: "Secuela directa con mecánicas ampliadas, nuevos niveles de plataformas arcade y sprites renovados.",
+        caracteristicas: "Múltiples personajes jugables y selección de armas chiptune.",
+        graficos: "Sprites pixel art detallados de 16 bits.",
+        sonora: "Efectos de sonido arcade clásicos y música chiptune.",
+        tags: ["Action", "Retro", "Arcade"],
         image: "img/angry_goy_2_cybernazi.jpg",
+        screenshots: ["img/angry_goy_2_cybernazi.jpg", "img/angry_goy_1_cybernazi.png"],
         featured: true,
         links: {
-            mediafire: "https://www.mediafire.com/file/vbfoswr3gu19kj2/Angry_Goy_II_Roflcopter.7z/file",
+            pc: "https://www.mediafire.com/file/vbfoswr3gu19kj2/Angry_Goy_II_Roflcopter.7z/file",
+            android: null
         }
     },
     {
         id: 3,
-        title: "Pryromaniac",
+        title: "Pyromaniac",
         category: "JUEGOS",
         version: "v1.0.5",
         size: "210.1 MB",
         rating: 5,
         downloads: "210.1K",
-        description: "Inspirado en los famosos juegos cy of fear y silent hill Controlas a Nikolas Rendl, un joven de 20 años que despierta sin memoria clara en una ciudad lúgubre, abandonada y agobiante.",
-        tags: ["Peleas", "Arcade", "Multijugador"],
+        description: "Inspirado en títulos de supervivencia y terror psicológico retro como Cry of Fear y Silent Hill. Controlas a Nikolas Rendl en una ciudad abandona y opresiva.",
+        caracteristicas: "Atmósfera agobiante, acertijos ambientales y combate tenso.",
+        graficos: "Gráficos estilo retro PSX / retro 3D de baja resolución.",
+        sonora: "Diseño de sonido inmersivo con efectos binaurales y música oscura.",
+        tags: ["Terror", "Supervivencia", "Retro 3D"],
         image: "img/pryromaniac.jpg",
+        screenshots: ["img/pryromaniac.jpg"],
         featured: true,
         links: {
-            mediafire: "https://www.mediafire.com/file/47vx9gru347fwow/Pyromaniac.7z/file",
+            pc: "https://www.mediafire.com/file/47vx9gru347fwow/Pyromaniac.7z/file",
+            android: null
         }
     },
     {
         id: 4,
-        title: "Magness Project Nexus 2",
+        title: "Madness Project Nexus 2",
         category: "JUEGOS",
         version: "v4.0.0",
         size: "55.7 MB",
         rating: 4,
         downloads: "55.7K",
-        description: "Mazmorra procedural infinita con muerte permanente (permadeath). Cada run es única y desafiante.",
-        tags: ["Roguelike", "Pixel", "Indie"],
+        description: "Acción desenfrenada inspirada en la clásica serie Madness Combat. Mazmorras y enfrentamientos tácticos en 2.5D.",
+        caracteristicas: "Armamento masivo, física de combate activa y personalización de equipo.",
+        graficos: "Estilo visual fiel a las animaciones Flash de Krinkels.",
+        sonora: "Música industrial/metal sintetizada de alta intensidad.",
+        tags: ["Acción", "Madness", "Shooter"],
         image: "img/madness_prow2.jpg",
+        screenshots: ["img/madness_prow2.jpg"],
         featured: true,
         links: {
-            mediafire: "https://www.mediafire.com/file/1lquzcmfsvonuls/Madness_Project_Nexus_2.7z/file",
+            pc: "https://www.mediafire.com/file/1lquzcmfsvonuls/Madness_Project_Nexus_2.7z/file",
+            android: null
         }
     },
-     {
+    {
         id: 5,
         title: "OTXO",
         category: "JUEGOS",
         version: "v1.5.2",
-        size: "20-60 MB.",
+        size: "45.0 MB",
         rating: 5,
-        downloads: "#",
-        description: "violento videojuego de acción y disparos con perspectiva cenital (vista desde arriba) y mecánicas de tipo roguelite, desarrollado por Lateralis Heavy Industries. Su jugabilidad frenética y oscura recuerda a la de sagas como Hotline Miami",
-        caracteristicas: "Es un juego de acción de estilo arcade en 2D con avance lateral (side-scrolling).",
-        graficos: "Emplea una estética pixelada de baja resolución que emula los sistemas de 8 y 16 bits.",
-        sonora: "Utiliza música de estilo fashwave (una variante del synthwave electrónico con temáticas nacionalistas y de ultraderecha).",
-        distribucion: "Fue lanzado originalmente como un software gratuito (freeware)",
-        tags: ["RPG", "Open World", "Futurista"],
+        downloads: "34.2K",
+        description: "Violento juego de acción y disparos cenital roguelite desarrollado por Lateralis Heavy Industries. Jugabilidad frenética reminiscent a Hotline Miami.",
+        caracteristicas: "Más de 150 habilidades/bebidas especiales, cámara cenital y tiempo bala.",
+        graficos: "Paleta monocromática con acentos neón en pixel art brutalista.",
+        sonora: "Banda sonora de música electrónica / techno industrial de ritmo vertiginoso.",
+        tags: ["Roguelite", "Top-Down", "Acción"],
         image: "img/OTXO.png",
+        screenshots: ["img/OTXO.png"],
         featured: true,
         links: {
-            mediafire: "https://www.mediafire.com/file/f6uab49zmvw7a3g/OTXO.7z/file",
+            pc: "https://www.mediafire.com/file/f6uab49zmvw7a3g/OTXO.7z/file",
+            android: "https://www.mediafire.com/file/f6uab49zmvw7a3g/OTXO.7z/file"
         }
     },
-     {
+    {
         id: 6,
         title: "Undertale",
         category: "JUEGOS",
-        version: "v1.5.2",
-        size: "20-60 MB.",
+        version: "v1.0.8",
+        size: "125 MB",
         rating: 5,
-        downloads: "#",
-        description: "videojuego de rol (RPG) independiente en 2D, lanzado en 2015 y creado por el desarrollador estadounidense Toby Fox. En el juego, controlas a un niño humano que cae a un mundo subterráneo llamado el Subsuelo, habitado por monstruos que fueron exiliados allí tras perder una guerra contra la humanidad. El objetivo principal es encontrar el camino de regreso a la superficie.",
-        caracteristicas: "Mecánica de misericordia: A diferencia de los RPG tradicionales, puedes elegir no matar a los enemigos. Tienes la opción de hablar, actuar o usar la piedad para resolver los encuentros pacíficamente. Sistema de combate: Durante los turnos de los enemigos, controlas un pequeño corazón en una esquina y debes esquivar ataques en tiempo real con un estilo inspirado en los juegos bullet hell.",
-        graficos: "Emplea una estética pixelada de baja resolución que emula los sistemas de 8 y 16 bits.",
-        sonora: "Utiliza música de estilo fashwave (una variante del synthwave electrónico con temáticas nacionalistas y de ultraderecha).",
-        distribucion: "Fue lanzado originalmente como un software gratuito (freeware)",
-        tags: ["RPG", "Open World", "Futurista"],
+        downloads: "500K",
+        description: "El aclamado RPG de Toby Fox donde no tienes que destruir a nadie. Explora el Subsuelo lleno de monstruos memorables.",
+        caracteristicas: "Sistema de combate único combina esquivar balas (bullet-hell) con opciones pacíficas.",
+        graficos: "Estética retro inspirada en los RPGs de 8-bits de la era NES/SNES.",
+        sonora: "Composición sonora legendaria de Toby Fox en chiptune.",
+        tags: ["RPG", "Indie", "Historia"],
         image: "img/Undertale.png",
+        screenshots: ["img/Undertale.png"],
         featured: true,
         links: {
-            mediafire: "https://www.mediafire.com/file/b18vm62num0l9pg/Undertale.7z/file",
+            pc: "https://www.mediafire.com/file/b18vm62num0l9pg/Undertale.7z/file",
+            android: "https://www.mediafire.com/file/b18vm62num0l9pg/Undertale.7z/file"
         }
     },
-     {
+    {
         id: 7,
         title: "Deltarune",
         category: "JUEGOS",
-        version: "v1.5.2",
-        size: "716 MB.",
+        version: "v1.1.0",
+        size: "716 MB",
         rating: 5,
-        downloads: "#",
-        description: "Es un videojuego de rol y fantasía por episodios creado por el desarrollador independiente Toby Fox. Ambientado en un mundo paralelo a Undertale, sigues a Kris, un adolescente humano que viaja junto a Susie y Ralsei a Mundos Oscuros para sellar fuentes de caos y mantener el equilibrio.",
-        caracteristicas: "Es un juego de acción de estilo arcade en 2D con avance lateral (side-scrolling).",
-        graficos: "Emplea una estética pixelada de baja resolución que emula los sistemas de 8 y 16 bits.",
-        sonora: "Utiliza música de estilo fashwave (una variante del synthwave electrónico con temáticas nacionalistas y de ultraderecha).",
-        distribucion: "Fue lanzado originalmente como un software gratuito (freeware)",
-        tags: ["RPG", "Open World", "Futurista"],
+        downloads: "320K",
+        description: "Juego de rol episódico por Toby Fox. Acompaña a Kris, Susie y Ralsei en su viaje por el Mundo Oscuro.",
+        caracteristicas: "Sistema de grupo, ataques combinados y múltiples capítulos interactivos.",
+        graficos: "Pixel art de 16-bits vibrantemente coloreado con animaciones fluidas.",
+        sonora: "Banda sonora orquestal y chiptune electrizante.",
+        tags: ["RPG", "Episódico", "Aventura"],
         image: "img/Deltarune.jpg",
+        screenshots: ["img/Deltarune.jpg"],
         featured: true,
         links: {
-            mediafire: "https://www.mediafire.com/file/iegvenqc8qtv324/DELTARUNE.7z/file",
+            pc: "https://www.mediafire.com/file/iegvenqc8qtv324/DELTARUNE.7z/file",
+            android: null
         }
     },
-     {
+    {
         id: 8,
         title: "Undertale Yellow",
         category: "JUEGOS",
-        version: "v1.5.2",
-        size: "20-60 MB.",
+        version: "v1.1.2",
+        size: "240 MB",
         rating: 5,
-        downloads: "#",
-        description: "Es un videojuego de rol y aventura creado por fans como una precuela oficial del aclamado título Undertale. El juego sigue a Clover, un niño humano con el Alma Amarilla (que representa la Justicia), quien cae al Subsuelo buscando averiguar el destino de otros humanos desaparecidos.",
-        caracteristicas: "Es un juego de acción de estilo arcade en 2D con avance lateral (side-scrolling).",
-        graficos: "Emplea una estética pixelada de baja resolución que emula los sistemas de 8 y 16 bits.",
-        sonora: "Utiliza música de estilo fashwave (una variante del synthwave electrónico con temáticas nacionalistas y de ultraderecha).",
-        distribucion: "Fue lanzado originalmente como un software gratuito (freeware)",
-        tags: ["RPG", "Open World", "Futurista"],
+        downloads: "150K",
+        description: "Fangame completo y oficial que sirve como precuela de Undertale, protagonizado por Clover y el alma de la Justicia.",
+        caracteristicas: "Nuevas áreas del Subsuelo, jefes desafiantes y rutas múltiples (Pacifista, Genocida, Neutral).",
+        graficos: "Fiel recreación pixel art de alta precisión al estilo del juego original.",
+        sonora: "Más de 100 temas chiptune originales compuestos por la comunidad.",
+        tags: ["Fangame", "RPG", "Precuela"],
         image: "img/Undertale_Yellow.png",
+        screenshots: ["img/Undertale_Yellow.png"],
         featured: true,
         links: {
-            mediafire: "https://www.mediafire.com/file/x2i4bcv7588dsr4/undertale_yellow.7z/file",
-        }
-    },
-
-
-
-
-
-    {
-        id: 9,
-        title: "Pixel Studio Suite",
-        category: "PROGRAMAS",
-        version: "v9.4.0",
-        size: "18.4 MB",
-        rating: 5,
-        downloads: "312.4K",
-        description: "Suite de edición y creación completa para artistas pixel art. Incluye capas y animación por fotogramas.",
-        tags: ["Diseño", "Pixel Art", "Animacion"],
-        image: "https://picsum.photos/id/250/400/250",
-        featured: false,
-        links: {
-            mega: "https://mega.nz",
-            mediafire: "https://mediafire.com",
-            drive: "https://drive.google.com",
-            direct: "#"
-        }
-    },
-    {
-        id: 10,
-        title: "Chiptune Maker Pro",
-        category: "PROGRAMAS",
-        version: "v5.2.1",
-        size: "12.1 MB",
-        rating: 4,
-        downloads: "94.2K",
-        description: "Sintetizador digital y rastreador (tracker) de 8 canales para música chiptune.",
-        tags: ["Audio", "Musica", "Chiptune"],
-        image: "https://picsum.photos/id/364/400/250",
-        featured: false,
-        links: {
-            mega: "https://mega.nz",
-            mediafire: "https://mediafire.com",
-            drive: "https://drive.google.com",
-            direct: "#"
-        }
-    },
-    {
-        id: 11,
-        title: "ROM Hacker Deluxe",
-        category: "PROGRAMAS",
-        version: "v6.7.0",
-        size: "8.9 MB",
-        rating: 5,
-        downloads: "185.0K",
-        description: "Herramienta definitiva para abrir, modificar y aplicar parches a ROMs clásicas.",
-        tags: ["Hacking", "ROMs", "Utilidad"],
-        image: "https://picsum.photos/id/488/400/250",
-        featured: false,
-        links: {
-            mega: "https://mega.nz",
-            mediafire: "https://mediafire.com",
-            drive: "https://drive.google.com",
-            direct: "#"
-        }
-    },
-    {
-        id: 12,
-        title: "Retro Sprite Extractor",
-        category: "PROGRAMAS",
-        version: "v4.1.0",
-        size: "6.5 MB",
-        rating: 4,
-        downloads: "62.3K",
-        description: "Extrae fácilmente spritesheets de tus juegos clásicos preferidos.",
-        tags: ["Sprites", "Graficos", "Extractor"],
-        image: "https://picsum.photos/id/1043/400/250",
-        featured: false,
-        links: {
-            mega: "https://mega.nz",
-            mediafire: "https://mediafire.com",
-            drive: "https://drive.google.com",
-            direct: "#"
+            pc: "https://www.mediafire.com/file/x2i4bcv7588dsr4/undertale_yellow.7z/file",
+            android: null
         }
     }
 ];
 
-// ==========================================================================
-// 2. RESEÑAS (Roblox, Minecraft, Discord, etc.)
-// ==========================================================================
-const RESENAS = [
+// COLECCIÓN DE JUEGOS FLASH
+const FLASH = [
     {
-        id: 1,
-        title: "vacio",
-        platform: "ROBLOX",
+        id: 101,
+        title: "Gun Mayhem 2",
+        category: "FLASH",
+        version: "v1.0 Flash",
+        size: "15 MB",
         rating: 5,
-        image: "#",
-        review: "Excelente mapa de rol con gráficos neón impresionantes, misiones secundarias divertidas y gran optimización.",
-        link: "https://www.roblox.com"
+        downloads: "88K",
+        description: "Uno de los brawlers de plataformas más populares de la era Flash. Batallas de hasta 4 jugadores con un arsenal masivo.",
+        caracteristicas: "Modo campaña, desafíos personalizados y partidas multijugador local.",
+        graficos: "Estilo dibujo animado en vector característico de los años 2010.",
+        sonora: "Efectos explosivos y música de acción de ritmo rápido.",
+        tags: ["Flash", "Plataformas", "Multijugador"],
+        image: "img/angry_goy_1_cybernazi.png",
+        screenshots: ["img/angry_goy_1_cybernazi.png"],
+        featured: true,
+        links: {
+            pc: "https://www.mediafire.com",
+            online: "https://www.flashgames.com"
+        }
     },
     {
-        id: 2,
-        title: "vacio",
-        platform: "MINECRAFT",
+        id: 102,
+        title: "Super Smash Flash 2",
+        category: "FLASH",
+        version: "v1.3.1",
+        size: "512 MB",
         rating: 5,
-        image: "#",
-        review: "Servidor Survival con textura personalizada de 8 bits, economía basada en esmeraldas y eventos de minijuegos semanales.",
-        link: "https://minecraft.net"
+        downloads: "420K",
+        description: "El fan game definitivo de Super Smash Bros desarrollado en Flash por McLeodGaming.",
+        caracteristicas: "Elenco de más de 40 personajes de Nintendo, anime e indies.",
+        graficos: "Pixel art de 16 y 32 bits meticulosamente animado a mano.",
+        sonora: "Remixes chiptune de temas icónicos de videojuegos.",
+        tags: ["Peleas", "Smash", "Flash"],
+        image: "img/OTXO.png",
+        screenshots: ["img/OTXO.png"],
+        featured: true,
+        links: {
+            pc: "https://www.mediafire.com",
+            online: null
+        }
+    }
+];
+
+// COLECCIÓN DE ROBLOX & ELEMENTOS
+const ROBLOX = [
+    {
+        id: 201,
+        title: "99 Noches en la Selva",
+        category: "ROBLOX",
+        version: "v2.1",
+        size: "Roblox Place",
+        rating: 5,
+        downloads: "45K",
+        description: "Experiencia de supervivencia y misterio en Roblox. Explora campamentos antiguos y sobrevive a los peligros nocturnos.",
+        caracteristicas: "Ciclo día/noche dinámico, inventario de recursos y misiones cooperativas.",
+        graficos: "Construcción detallada de bloques retro con iluminación neón.",
+        sonora: "Ambiente nocturno con efectos de bosque y tensión.",
+        tags: ["Roblox", "Supervivencia", "Coop"],
+        image: "img/pryromaniac.jpg",
+        screenshots: ["img/pryromaniac.jpg"],
+        featured: true,
+        links: {
+            pc: "https://www.roblox.com",
+            android: "https://www.roblox.com"
+        }
+    }
+];
+
+// APLICACIONES Y UTILIDADES GENERALES
+const APP = [
+    {
+        id: 301,
+        title: "Procreate Pixel Suite",
+        category: "APPS",
+        version: "v5.2",
+        size: "45 MB",
+        rating: 5,
+        downloads: "95K",
+        description: "Paquete de pinceles, paletas de colores retro y plantillas de grillas optimizadas para crear Pixel Art.",
+        caracteristicas: "Pinceles pixel-perfect de 8px, 16px y 32px con soporte de capas.",
+        graficos: "Interfaz adaptada con temas neón retro.",
+        sonora: "N/A",
+        tags: ["Diseño", "Pixel Art", "Utilidades"],
+        image: "img/D950773.png",
+        screenshots: ["img/D950773.png"],
+        featured: true,
+        links: {
+            pc: "https://www.mediafire.com",
+            android: "https://www.mediafire.com"
+        }
+    }
+];
+
+// COMUNIDADES, ALIANZAS Y PUBLICIDAD
+const COMUNIDAD = [
+    {
+        id: 401,
+        title: "Retrov-CH Discord Oficial",
+        category: "DISCORD",
+        version: "Oficial",
+        rating: 5,
+        image: "img/D950773.png",
+        description: "Servidor oficial de Discord de Retrov-CH. Comparte hallazgos retro, juegos indie, mods y conversatorios.",
+        link: "https://discord.gg/EZRuNKCbJ"
     },
     {
-        id: 3,
-        title: "vacio",
-        platform: "DISCORD",
-        rating: 4,
-        image: "#",
-        review: "Un servidor de Discord increíble para creadores de música de 8 bits y desarrolladores indie. Gran ambiente.",
-        link: "https://discord.gg"
+        id: 402,
+        title: "Sombrero Studios",
+        category: "COMUNIDAD",
+        version: "Aliado",
+        rating: 5,
+        image: "img/D950773.png",
+        description: "Comunidad aliada de desarrolladores independientes y creadores de contenido retro.",
+        link: "https://discord.gg/EZRuNKCbJ"
     }
 ];
 
 // ==========================================================================
-// 3. AVISOS / NOTICIAS (Foro Simple Estático)
-// ==========================================================================
-const AVISOS = [
-    {
-        id: 1,
-        title: "¡Actualizacion disponible!",
-        date: "2026-08-23",
-        category: "ACTUALIZACIÓN",
-        content: "Nueva comunidad en discord."
-    },
-    {
-        id: 2,
-        title: "¡Actualizacion disponible!",
-        date: "2026-08-23",
-        category: "ACTUALIZACIÓN",
-        content: "Nueva comunidad en discord." },
-    {
-        id: 3,
-        title: "¡Actualizacion disponible!",
-        date: "2026-08-23",
-        category: "ACTUALIZACIÓN",
-        content: "Nueva comunidad en discord." },
-];
-
-// ==========================================================================
-// FUNCIONES DE RENDERIZADO Y CONTROL
+// 2. INICIALIZACIÓN Y RENDERIZADO POR PÁGINA
 // ==========================================================================
 
 document.addEventListener("DOMContentLoaded", () => {
     initPortal();
 });
 
-function initApp() {
-    initPortal();
-}
-
 function initPortal() {
     renderBiblioteca(BIBLIOTECA);
-    renderResenas();
-    renderAvisos();
+    renderFlash(FLASH);
+    renderRoblox(ROBLOX);
+    renderApp(APP);
+    renderComunidad(COMUNIDAD);
     setupSearch();
     setupModalEvents();
 }
 
+// Helper para obtener todos los items de descarga
+function getAllItems() {
+    return [...BIBLIOTECA, ...FLASH, ...ROBLOX, ...APP];
+}
+
 // --------------------------------------------------------------------------
-// 1. Renderizar Biblioteca (Destacados y Recientes)
+// RENDERIZADORES DE VISTAS
 // --------------------------------------------------------------------------
+
 function renderBiblioteca(itemsArray) {
-    const destacadosGrid = document.getElementById("destacados-grid");
-    const recientesGrid = document.getElementById("recientes-grid");
+    const grid = document.getElementById("destacados-grid");
+    if (!grid) return;
 
-    if (!destacadosGrid || !recientesGrid) return;
-
-    const destacados = itemsArray.filter(item => item.featured === true);
-    const recientes = itemsArray.filter(item => item.featured === false);
-
-    destacadosGrid.innerHTML = destacados.length === 0
-        ? `<p style="grid-column: 1/-1; text-align:center; color:var(--color-text-gray);">[ No hay items coincidentes ]</p>`
-        : destacados.map(item => createBibliotecaCardHTML(item)).join('');
-
-    recientesGrid.innerHTML = recientes.length === 0
-        ? `<p style="grid-column: 1/-1; text-align:center; color:var(--color-text-gray);">[ No hay items coincidentes ]</p>`
-        : recientes.map(item => createBibliotecaCardHTML(item)).join('');
+    grid.innerHTML = itemsArray.length === 0
+        ? `<p class="no-items-msg">[ No hay elementos coincidentes ]</p>`
+        : itemsArray.map(item => createStandardCardHTML(item)).join('');
 
     setupDownloadButtons();
 }
 
-function createBibliotecaCardHTML(item) {
+function renderFlash(itemsArray) {
+    const grid = document.getElementById("flash-grid");
+    if (!grid) return;
+
+    grid.innerHTML = itemsArray.length === 0
+        ? `<p class="no-items-msg">[ No hay juegos Flash coincidentes ]</p>`
+        : itemsArray.map(item => createStandardCardHTML(item)).join('');
+
+    setupDownloadButtons();
+}
+
+function renderRoblox(itemsArray) {
+    const grid = document.getElementById("roblox-grid");
+    if (!grid) return;
+
+    grid.innerHTML = itemsArray.length === 0
+        ? `<p class="no-items-msg">[ No hay experiencias de Roblox coincidentes ]</p>`
+        : itemsArray.map(item => createStandardCardHTML(item)).join('');
+
+    setupDownloadButtons();
+}
+
+function renderApp(itemsArray) {
+    const grid = document.getElementById("app-grid");
+    if (!grid) return;
+
+    grid.innerHTML = itemsArray.length === 0
+        ? `<p class="no-items-msg">[ No hay aplicaciones coincidentes ]</p>`
+        : itemsArray.map(item => createStandardCardHTML(item)).join('');
+
+    setupDownloadButtons();
+}
+
+function renderComunidad(itemsArray) {
+    const grid = document.getElementById("comunidad-grid");
+    if (!grid) return;
+
+    grid.innerHTML = itemsArray.map(item => `
+        <article class="pixel-card community-card">
+            <div class="card-img-container">
+                <span class="card-badge platform-badge">${item.category}</span>
+                <img class="card-img" src="${item.image}" alt="${item.title}" loading="lazy">
+            </div>
+
+            <div class="card-body-info">
+                <div class="card-header-info">
+                    <h3 class="card-title">${item.title}</h3>
+                </div>
+                <div class="card-rating">⭐⭐⭐⭐⭐</div>
+                <p class="card-desc">${item.description}</p>
+            </div>
+
+            <div class="card-footer" style="margin-top: 15px;">
+                <a href="${item.link}" target="_blank" rel="noopener noreferrer" class="pixel-btn" style="width:100%;">💬 UNIRSE / VISITAR</a>
+            </div>
+        </article>
+    `).join('');
+}
+
+// Plantilla de Tarjeta Estándar
+function createStandardCardHTML(item) {
     const stars = "⭐".repeat(item.rating) + "☆".repeat(5 - item.rating);
-    const badgeClass = item.category === "PROGRAMAS" ? "card-badge prog-badge" : "card-badge";
-    const badgeText = item.category === "PROGRAMAS" ? "PROG" : "GAME";
+    const badgeClass = item.category === "PROGRAMAS" || item.category === "APPS" ? "card-badge prog-badge" : "card-badge";
 
     return `
         <article class="pixel-card">
             <div class="card-img-container">
-                <span class="${badgeClass}">${badgeText}</span>
+                <span class="${badgeClass}">${item.category}</span>
                 <span class="card-size-badge">${item.size}</span>
                 <img class="card-img" src="${item.image}" alt="${item.title}" loading="lazy">
             </div>
@@ -369,79 +428,22 @@ function createBibliotecaCardHTML(item) {
                 <p class="card-desc">${item.description}</p>
 
                 <div class="card-tags">
-                    ${item.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
+                    ${(item.tags || []).map(tag => `<span class="tag">${tag}</span>`).join('')}
                 </div>
             </div>
 
             <div class="card-footer">
                 <div class="card-downloads">
-                    <span>📥</span> ${item.downloads}
+                    <span>📥</span> ${item.downloads || "#"}
                 </div>
-                <button class="dl-btn" data-id="${item.id}">DESCARGAR</button>
+                <button class="dl-btn pixel-btn" data-id="${item.id}">🔍 VER / DESCARGAR</button>
             </div>
         </article>
     `;
 }
 
 // --------------------------------------------------------------------------
-// 2. Renderizar Reseñas (Estilo de tarjeta consistente)
-// --------------------------------------------------------------------------
-function renderResenas() {
-    const resenasGrid = document.getElementById("resenas-grid");
-    if (!resenasGrid) return;
-
-    resenasGrid.innerHTML = RESENAS.map(item => {
-        const stars = "⭐".repeat(item.rating) + "☆".repeat(5 - item.rating);
-        return `
-            <article class="pixel-card">
-                <div class="card-img-container">
-                    <span class="card-badge platform-badge">${item.platform}</span>
-                    <img class="card-img" src="${item.image}" alt="${item.title}" loading="lazy">
-                </div>
-
-                <div class="card-body-info">
-                    <div class="card-header-info">
-                        <h3 class="card-title">${item.title}</h3>
-                    </div>
-
-                    <div class="card-rating">${stars}</div>
-                    <p class="card-desc" style="-webkit-line-clamp: 3; height: 70px;">${item.review}</p>
-                </div>
-
-                <div class="card-footer" style="margin-top: 15px;">
-                    <a href="${item.link}" target="_blank" rel="noopener noreferrer" class="pixel-btn" style="width:100%; font-size:10px;">🎮 VISITAR EXPERIENCIA</a>
-                </div>
-            </article>
-        `;
-    }).join('');
-}
-
-// --------------------------------------------------------------------------
-// 3. Renderizar Avisos (Orden Cronológico Inverso)
-// --------------------------------------------------------------------------
-function renderAvisos() {
-    const avisosContainer = document.getElementById("avisos-feed-container");
-    if (!avisosContainer) return;
-
-    // Ordenar de más reciente a más antiguo por fecha
-    const sortedAvisos = [...AVISOS].sort((a, b) => new Date(b.date) - new Date(a.date));
-
-    avisosContainer.innerHTML = sortedAvisos.map(aviso => `
-        <article class="aviso-card">
-            <div class="aviso-header">
-                <h3 class="aviso-title">📢 ${aviso.title}</h3>
-                <div class="aviso-meta">
-                    <span class="aviso-cat-badge">${aviso.category}</span>
-                    <span class="aviso-date">📅 ${aviso.date}</span>
-                </div>
-            </div>
-            <p class="aviso-content">${aviso.content}</p>
-        </article>
-    `).join('');
-}
-
-// --------------------------------------------------------------------------
-// 4. Buscador en Tiempo Real
+// 3. BUSCADOR EN TIEMPO REAL
 // --------------------------------------------------------------------------
 function setupSearch() {
     const searchInput = document.getElementById("main-search-input");
@@ -451,123 +453,210 @@ function setupSearch() {
 
     const performSearch = () => {
         const query = searchInput.value.toLowerCase().trim();
-        if (query === "") {
-            renderBiblioteca(BIBLIOTECA);
-            return;
+
+        if (document.getElementById("destacados-grid")) {
+            const filtered = BIBLIOTECA.filter(i => matchItem(i, query));
+            renderBiblioteca(filtered);
+        } else if (document.getElementById("flash-grid")) {
+            const filtered = FLASH.filter(i => matchItem(i, query));
+            renderFlash(filtered);
+        } else if (document.getElementById("roblox-grid")) {
+            const filtered = ROBLOX.filter(i => matchItem(i, query));
+            renderRoblox(filtered);
+        } else if (document.getElementById("app-grid")) {
+            const filtered = APP.filter(i => matchItem(i, query));
+            renderApp(filtered);
         }
-
-        const filtered = BIBLIOTECA.filter(item => {
-            const matchTitle = item.title.toLowerCase().includes(query);
-            const matchDesc = item.description.toLowerCase().includes(query);
-            const matchTags = item.tags.some(t => t.toLowerCase().includes(query));
-            const matchCategory = item.category.toLowerCase().includes(query);
-            return matchTitle || matchDesc || matchTags || matchCategory;
-        });
-
-        renderBiblioteca(filtered);
     };
 
     searchInput.addEventListener("input", performSearch);
     if (searchBtn) searchBtn.addEventListener("click", performSearch);
 }
 
+function matchItem(item, query) {
+    if (query === "") return true;
+    const matchTitle = item.title.toLowerCase().includes(query);
+    const matchDesc = item.description.toLowerCase().includes(query);
+    const matchTags = (item.tags || []).some(t => t.toLowerCase().includes(query));
+    const matchCategory = item.category.toLowerCase().includes(query);
+    return matchTitle || matchDesc || matchTags || matchCategory;
+}
+
 // --------------------------------------------------------------------------
-// 5. Modal Reutilizable de Descargas
+// 4. ENHANCED DETAILED ITEM MODAL (Vista Detallada con Capturas y Opciones)
 // --------------------------------------------------------------------------
 function setupDownloadButtons() {
     const dlBtns = document.querySelectorAll(".dl-btn");
     dlBtns.forEach(btn => {
         btn.addEventListener("click", () => {
             const id = parseInt(btn.getAttribute("data-id"));
-            openDownloadModal(id);
+            openDetailedModal(id);
         });
     });
 }
 
-function openDownloadModal(id) {
-    const item = BIBLIOTECA.find(x => x.id === id);
+function openDetailedModal(id) {
+    const all = getAllItems();
+    const item = all.find(x => x.id === id);
     if (!item) return;
 
     const modal = document.getElementById("download-modal");
-    const title = document.getElementById("modal-item-title");
-    const linkMega = document.getElementById("link-mega");
-    const linkMediafire = document.getElementById("link-mediafire");
-    const linkDrive = document.getElementById("link-drive");
-    const linkDirect = document.getElementById("link-direct");
+    const modalTitle = document.getElementById("modal-item-title");
+    const modalBody = document.getElementById("modal-detail-body");
 
-    if (title) title.textContent = `📥 DESCARGAR: ${item.title.toUpperCase()}`;
+    if (!modal || !modalBody) return;
 
-    // Configurar enlaces externos en nueva pestaña
-    if (linkMega) linkMega.href = item.links.mega || "#";
-    if (linkMediafire) linkMediafire.href = item.links.mediafire || "#";
-    if (linkDrive) linkDrive.href = item.links.drive || "#";
-    if (linkDirect) linkDirect.href = item.links.direct || "#";
+    if (modalTitle) {
+        modalTitle.textContent = `🕹️ ${item.title.toUpperCase()} (${item.version})`;
+    }
 
-    if (modal) modal.classList.remove("hidden");
+    const stars = "⭐".repeat(item.rating) + "☆".repeat(5 - item.rating);
+    const screenshots = item.screenshots && item.screenshots.length > 0 ? item.screenshots : [item.image];
+
+    // Generar enlaces de descarga por plataforma
+    const pcLink = item.links && item.links.pc
+        ? `<a href="${item.links.pc}" target="_blank" rel="noopener noreferrer" class="pixel-btn btn-platform btn-pc">💻 DESCARGAR PARA PC (MediaFire / Directo)</a>`
+        : `<button class="pixel-btn btn-disabled" disabled>💻 PC: NO DISPONIBLE</button>`;
+
+    const androidLink = item.links && item.links.android
+        ? `<a href="${item.links.android}" target="_blank" rel="noopener noreferrer" class="pixel-btn btn-platform btn-android">📱 DESCARGAR PARA ANDROID (APK)</a>`
+        : `<button class="pixel-btn btn-disabled" disabled>📱 ANDROID: NO DISPONIBLE</button>`;
+
+    const onlineLink = item.links && item.links.online
+        ? `<a href="${item.links.online}" target="_blank" rel="noopener noreferrer" class="pixel-btn btn-platform btn-online">⚡ JUGAR EN LÍNEA AHORA</a>`
+        : '';
+
+    modalBody.innerHTML = `
+        <div class="modal-detail-wrapper">
+
+            <!-- Portada Principal Destacada y Galería -->
+            <div class="modal-media-section">
+                <div class="modal-cover-box">
+                    <img id="main-modal-img" src="${item.image}" alt="${item.title}" class="modal-cover-img">
+                </div>
+
+                ${screenshots.length > 1 ? `
+                    <div class="modal-gallery-label">📷 CAPTURAS DE GAMEPLAY / VISTA PREVIA:</div>
+                    <div class="modal-gallery-thumbs">
+                        ${screenshots.map((shot, idx) => `
+                            <img src="${shot}" alt="Gameplay ${idx + 1}" class="gallery-thumb ${idx === 0 ? 'active' : ''}" onclick="switchModalImage('${shot}', this)">
+                        `).join('')}
+                    </div>
+                ` : ''}
+            </div>
+
+            <!-- Información General y Ficha Técnica -->
+            <div class="modal-info-section">
+                <div class="modal-meta-badges">
+                    <span class="card-badge">${item.category}</span>
+                    <span class="card-size-badge">TAMAÑO: ${item.size}</span>
+                    <span class="modal-rating-badge">${stars}</span>
+                </div>
+
+                <div class="modal-description-box">
+                    <h4>📝 DESCRIPCIÓN:</h4>
+                    <p>${item.description}</p>
+                </div>
+
+                ${item.caracteristicas ? `
+                    <div class="modal-spec-item">
+                        <strong>⚡ CARACTERÍSTICAS:</strong> ${item.caracteristicas}
+                    </div>
+                ` : ''}
+
+                ${item.graficos ? `
+                    <div class="modal-spec-item">
+                        <strong>🎨 GRÁFICOS:</strong> ${item.graficos}
+                    </div>
+                ` : ''}
+
+                ${item.sonora ? `
+                    <div class="modal-spec-item">
+                        <strong>🎵 BANDA SONORA:</strong> ${item.sonora}
+                    </div>
+                ` : ''}
+
+                <div class="modal-tags-box">
+                    ${(item.tags || []).map(t => `<span class="tag">${t}</span>`).join('')}
+                </div>
+
+                <!-- Sección de Opciones de Descarga por Plataforma -->
+                <div class="modal-download-actions">
+                    <h4>📥 OPCIONES DE DESCARGA DISPONIBLES:</h4>
+                    <div class="platform-buttons-grid">
+                        ${pcLink}
+                        ${androidLink}
+                        ${onlineLink}
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    `;
+
+    modal.classList.remove("hidden");
+    document.body.style.overflow = "hidden";
 }
+
+// Cambio de imagen activa en la galería
+window.switchModalImage = function(src, thumbElement) {
+    const mainImg = document.getElementById("main-modal-img");
+    if (mainImg) mainImg.src = src;
+
+    const thumbs = document.querySelectorAll(".gallery-thumb");
+    thumbs.forEach(t => t.classList.remove("active"));
+    if (thumbElement) thumbElement.classList.add("active");
+};
 
 function setupModalEvents() {
-    const modal = document.getElementById("download-modal");
-    const closeBtn = document.getElementById("dl-close-btn");
+    const dlModal = document.getElementById("download-modal");
+    const dlCloseBtn = document.getElementById("dl-close-btn");
+    const donationModal = document.getElementById("donation-modal");
+    const donationTrigger = document.getElementById("donation-trigger");
+    const closeDonationBtn = document.getElementById("close-donation-modal");
 
-    if (closeBtn && modal) {
-        closeBtn.addEventListener("click", () => {
-            modal.classList.add("hidden");
+    // Modal Descarga
+    if (dlCloseBtn && dlModal) {
+        dlCloseBtn.addEventListener("click", () => {
+            dlModal.classList.add("hidden");
+            document.body.style.overflow = "auto";
         });
     }
 
+    // Modal Donaciones
+    if (donationTrigger && donationModal) {
+        donationTrigger.addEventListener("click", () => {
+            donationModal.classList.remove("hidden");
+            document.body.style.overflow = "hidden";
+        });
+    }
+
+    if (closeDonationBtn && donationModal) {
+        closeDonationBtn.addEventListener("click", () => {
+            donationModal.classList.add("hidden");
+            document.body.style.overflow = "auto";
+        });
+    }
+
+    // Cierre al hacer clic fuera del contenido del modal
     window.addEventListener("click", (e) => {
-        if (e.target === modal) {
-            modal.classList.add("hidden");
+        if (e.target === dlModal) {
+            dlModal.classList.add("hidden");
+            document.body.style.overflow = "auto";
+        }
+        if (e.target === donationModal) {
+            donationModal.classList.add("hidden");
+            document.body.style.overflow = "auto";
+        }
+    });
+
+    // Cierre con tecla ESC
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+            if (dlModal) dlModal.classList.add("hidden");
+            if (donationModal) donationModal.classList.add("hidden");
+            document.body.style.overflow = "auto";
         }
     });
 }
-
-// 4. Modal de Donaciones - Versión mejorada
-document.addEventListener('DOMContentLoaded', function() {
-    const donationTrigger = document.getElementById('donation-trigger');
-    const donationModal = document.getElementById('donation-modal');
-    const closeModalBtn = document.getElementById('close-donation-modal');
-
-    // Función para abrir el modal
-    function openDonationModal() {
-        if (donationModal) {
-            donationModal.classList.remove('hidden');
-            document.body.style.overflow = 'hidden'; // Prevenir scroll
-        }
-    }
-
-    // Función para cerrar el modal
-    function closeDonationModal() {
-        if (donationModal) {
-            donationModal.classList.add('hidden');
-            document.body.style.overflow = 'auto'; // Restaurar scroll
-        }
-    }
-
-    // Abrir modal al hacer click en el botón
-    if (donationTrigger) {
-        donationTrigger.addEventListener('click', openDonationModal);
-    }
-
-    // Cerrar modal al hacer click en la X
-    if (closeModalBtn) {
-        closeModalBtn.addEventListener('click', closeDonationModal);
-    }
-
-    // Cerrar modal al hacer click fuera del contenido
-    if (donationModal) {
-        donationModal.addEventListener('click', function(event) {
-            if (event.target === donationModal) {
-                closeDonationModal();
-            }
-        });
-    }
-
-    // Cerrar modal con tecla ESC
-    document.addEventListener('keydown', function(event) {
-        if (event.key === 'Escape' && donationModal && !donationModal.classList.contains('hidden')) {
-            closeDonationModal();
-        }
-    });
-});
