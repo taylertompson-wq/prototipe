@@ -309,74 +309,232 @@ const COMUNIDAD = [
 ];
 
 // ==========================================================================
-// 2. INICIALIZACIÓN Y RENDERIZADO POR PÁGINA
+// 2. CONFIGURACIÓN DE PAGINACIÓN Y ORDENAMIENTO ALFABÉTICO
 // ==========================================================================
 
+// Constante que define el número máximo de elementos a mostrar por página (9 por cuadrícula)
+const ITEMS_PER_PAGE = 9;
+
+// Objeto global para mantener el número de página actual de cada catálogo
+const currentPages = {
+    biblioteca: 1,
+    flash: 1,
+    roblox: 1,
+    app: 1
+};
+
+// Función helper para ordenar un array de elementos alfabéticamente por título
+function sortAlphabetically(itemsArray) {
+    if (!Array.isArray(itemsArray)) return itemsArray;
+    return itemsArray.sort((a, b) => {
+        const titleA = (a.title || "").toLowerCase();
+        const titleB = (b.title || "").toLowerCase();
+        return titleA.localeCompare(titleB, 'es', { sensitivity: 'base' });
+    });
+}
+
+// INICIALIZACIÓN DEL PORTAL AL CARGAR EL DOM
 document.addEventListener("DOMContentLoaded", () => {
     initPortal();
 });
 
 function initPortal() {
-    renderBiblioteca(BIBLIOTECA);
-    renderFlash(FLASH);
-    renderRoblox(ROBLOX);
-    renderApp(APP);
+    // Ordenar automáticamente los datos de todas las secciones de manera alfabética A-Z
+    sortAlphabetically(BIBLIOTECA);
+    sortAlphabetically(FLASH);
+    sortAlphabetically(ROBLOX);
+    sortAlphabetically(APP);
+    sortAlphabetically(COMUNIDAD);
+
+    // Renderizar vistas con paginación
+    renderBiblioteca(BIBLIOTECA, currentPages.biblioteca);
+    renderFlash(FLASH, currentPages.flash);
+    renderRoblox(ROBLOX, currentPages.roblox);
+    renderApp(APP, currentPages.app);
     renderComunidad(COMUNIDAD);
+
+    // Inicializar listeners del buscador y modales
     setupSearch();
     setupModalEvents();
 }
 
-// Helper para obtener todos los items de descarga
+// Helper para obtener todos los items de descarga combinados
 function getAllItems() {
     return [...BIBLIOTECA, ...FLASH, ...ROBLOX, ...APP];
 }
 
 // --------------------------------------------------------------------------
-// RENDERIZADORES DE VISTAS
+// RENDERIZADORES DE VISTAS Y CONTROLES DE PAGINACIÓN PIXEL
 // --------------------------------------------------------------------------
 
-function renderBiblioteca(itemsArray) {
+/**
+ * Renderiza la sección Biblioteca con paginación y ordenamiento alfabético.
+ * @param {Array} itemsArray - Lista de objetos a renderizar.
+ * @param {number} page - Número de página actual.
+ */
+function renderBiblioteca(itemsArray, page = 1) {
     const grid = document.getElementById("destacados-grid");
     if (!grid) return;
 
-    grid.innerHTML = itemsArray.length === 0
+    // Asegurar ordenamiento alfabético
+    const sortedItems = sortAlphabetically([...itemsArray]);
+    const totalPages = Math.ceil(sortedItems.length / ITEMS_PER_PAGE) || 1;
+    if (page > totalPages) page = totalPages;
+    if (page < 1) page = 1;
+    currentPages.biblioteca = page;
+
+    // Obtener los 9 elementos correspondientes a la página actual
+    const startIndex = (page - 1) * ITEMS_PER_PAGE;
+    const paginatedItems = sortedItems.slice(startIndex, startIndex + ITEMS_PER_PAGE);
+
+    grid.innerHTML = paginatedItems.length === 0
         ? `<p class="no-items-msg">[ No hay elementos coincidentes ]</p>`
-        : itemsArray.map(item => createStandardCardHTML(item)).join('');
+        : paginatedItems.map(item => createStandardCardHTML(item)).join('');
+
+    // Renderizar o actualizar los botones de paginación retro
+    renderPaginationControls("biblioteca-pagination", totalPages, page, (newPage) => {
+        renderBiblioteca(sortedItems, newPage);
+        grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
 
     setupDownloadButtons();
 }
 
-function renderFlash(itemsArray) {
+/**
+ * Renderiza la sección Flash con paginación y ordenamiento alfabético.
+ * @param {Array} itemsArray - Lista de juegos Flash.
+ * @param {number} page - Número de página actual.
+ */
+function renderFlash(itemsArray, page = 1) {
     const grid = document.getElementById("flash-grid");
     if (!grid) return;
 
-    grid.innerHTML = itemsArray.length === 0
+    const sortedItems = sortAlphabetically([...itemsArray]);
+    const totalPages = Math.ceil(sortedItems.length / ITEMS_PER_PAGE) || 1;
+    if (page > totalPages) page = totalPages;
+    if (page < 1) page = 1;
+    currentPages.flash = page;
+
+    const startIndex = (page - 1) * ITEMS_PER_PAGE;
+    const paginatedItems = sortedItems.slice(startIndex, startIndex + ITEMS_PER_PAGE);
+
+    grid.innerHTML = paginatedItems.length === 0
         ? `<p class="no-items-msg">[ No hay juegos Flash coincidentes ]</p>`
-        : itemsArray.map(item => createStandardCardHTML(item)).join('');
+        : paginatedItems.map(item => createStandardCardHTML(item)).join('');
+
+    renderPaginationControls("flash-pagination", totalPages, page, (newPage) => {
+        renderFlash(sortedItems, newPage);
+        grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
 
     setupDownloadButtons();
 }
 
-function renderRoblox(itemsArray) {
+/**
+ * Renderiza la sección Roblox con paginación y ordenamiento alfabético.
+ * @param {Array} itemsArray - Lista de experiencias de Roblox.
+ * @param {number} page - Número de página actual.
+ */
+function renderRoblox(itemsArray, page = 1) {
     const grid = document.getElementById("roblox-grid");
     if (!grid) return;
 
-    grid.innerHTML = itemsArray.length === 0
+    const sortedItems = sortAlphabetically([...itemsArray]);
+    const totalPages = Math.ceil(sortedItems.length / ITEMS_PER_PAGE) || 1;
+    if (page > totalPages) page = totalPages;
+    if (page < 1) page = 1;
+    currentPages.roblox = page;
+
+    const startIndex = (page - 1) * ITEMS_PER_PAGE;
+    const paginatedItems = sortedItems.slice(startIndex, startIndex + ITEMS_PER_PAGE);
+
+    grid.innerHTML = paginatedItems.length === 0
         ? `<p class="no-items-msg">[ No hay experiencias de Roblox coincidentes ]</p>`
-        : itemsArray.map(item => createStandardCardHTML(item)).join('');
+        : paginatedItems.map(item => createStandardCardHTML(item)).join('');
+
+    renderPaginationControls("roblox-pagination", totalPages, page, (newPage) => {
+        renderRoblox(sortedItems, newPage);
+        grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
 
     setupDownloadButtons();
 }
 
-function renderApp(itemsArray) {
+/**
+ * Renderiza la sección de Aplicaciones con paginación y ordenamiento alfabético.
+ * @param {Array} itemsArray - Lista de aplicaciones.
+ * @param {number} page - Número de página actual.
+ */
+function renderApp(itemsArray, page = 1) {
     const grid = document.getElementById("app-grid");
     if (!grid) return;
 
-    grid.innerHTML = itemsArray.length === 0
+    const sortedItems = sortAlphabetically([...itemsArray]);
+    const totalPages = Math.ceil(sortedItems.length / ITEMS_PER_PAGE) || 1;
+    if (page > totalPages) page = totalPages;
+    if (page < 1) page = 1;
+    currentPages.app = page;
+
+    const startIndex = (page - 1) * ITEMS_PER_PAGE;
+    const paginatedItems = sortedItems.slice(startIndex, startIndex + ITEMS_PER_PAGE);
+
+    grid.innerHTML = paginatedItems.length === 0
         ? `<p class="no-items-msg">[ No hay aplicaciones coincidentes ]</p>`
-        : itemsArray.map(item => createStandardCardHTML(item)).join('');
+        : paginatedItems.map(item => createStandardCardHTML(item)).join('');
+
+    renderPaginationControls("app-pagination", totalPages, page, (newPage) => {
+        renderApp(sortedItems, newPage);
+        grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
 
     setupDownloadButtons();
+}
+
+/**
+ * Genera el componente de paginación retro con flechas de píxel y botones numéricos.
+ * @param {string} containerId - ID del elemento HTML donde se insertará la paginación.
+ * @param {number} totalPages - Total de páginas disponibles.
+ * @param {number} currentPage - Página seleccionada actualmente.
+ * @param {function} onPageChange - Callback ejecutado al cambiar de página.
+ */
+function renderPaginationControls(containerId, totalPages, currentPage, onPageChange) {
+    let container = document.getElementById(containerId);
+    if (!container) return;
+
+    // Si solo hay 1 página o no hay elementos, se renderiza una paginación compacta o deshabilitada
+    let buttonsHTML = '';
+
+    // Botón de Retroceder (Flecha Píxel Izquierda)
+    const prevDisabled = currentPage <= 1 ? 'disabled' : '';
+    buttonsHTML += `<button class="pixel-btn pagination-btn page-arrow ${prevDisabled}" data-page="${currentPage - 1}" ${prevDisabled}>◀</button>`;
+
+    // Botones Numéricos de Páginas
+    for (let i = 1; i <= totalPages; i++) {
+        const activeClass = i === currentPage ? 'active' : '';
+        buttonsHTML += `<button class="pixel-btn pagination-btn page-num ${activeClass}" data-page="${i}">${i}</button>`;
+    }
+
+    // Botón de Avanzar (Flecha Píxel Derecha)
+    const nextDisabled = currentPage >= totalPages ? 'disabled' : '';
+    buttonsHTML += `<button class="pixel-btn pagination-btn page-arrow ${nextDisabled}" data-page="${currentPage + 1}" ${nextDisabled}>▶</button>`;
+
+    container.innerHTML = `
+        <div class="pixel-pagination-box">
+            ${buttonsHTML}
+        </div>
+    `;
+
+    // Asignar eventos click a los botones de paginación
+    const paginationBtns = container.querySelectorAll(".pagination-btn");
+    paginationBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+            if (btn.hasAttribute("disabled")) return;
+            const targetPage = parseInt(btn.getAttribute("data-page"));
+            if (!isNaN(targetPage) && targetPage !== currentPage && targetPage >= 1 && targetPage <= totalPages) {
+                onPageChange(targetPage);
+            }
+        });
+    });
 }
 
 function renderComunidad(itemsArray) {
@@ -456,16 +614,16 @@ function setupSearch() {
 
         if (document.getElementById("destacados-grid")) {
             const filtered = BIBLIOTECA.filter(i => matchItem(i, query));
-            renderBiblioteca(filtered);
+            renderBiblioteca(filtered, 1);
         } else if (document.getElementById("flash-grid")) {
             const filtered = FLASH.filter(i => matchItem(i, query));
-            renderFlash(filtered);
+            renderFlash(filtered, 1);
         } else if (document.getElementById("roblox-grid")) {
             const filtered = ROBLOX.filter(i => matchItem(i, query));
-            renderRoblox(filtered);
+            renderRoblox(filtered, 1);
         } else if (document.getElementById("app-grid")) {
             const filtered = APP.filter(i => matchItem(i, query));
-            renderApp(filtered);
+            renderApp(filtered, 1);
         }
     };
 

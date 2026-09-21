@@ -285,6 +285,77 @@ body {
 
 /*
    --------------------------------------------------------------------------
+   CONTROLES Y COMPONENTES DE PAGINACIÓN PIXEL
+   --------------------------------------------------------------------------
+*/
+.pagination-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 35px;
+    margin-bottom: 10px;
+}
+
+.pixel-pagination-box {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    background-color: var(--color-bg-dark);
+    border: 3px solid var(--color-purple-grid);
+    padding: 10px 15px;
+    box-shadow: 4px 4px 0px #000;
+}
+
+.pagination-btn {
+    font-family: var(--font-pixel-heading);
+    font-size: 11px;
+    background-color: var(--color-bg-darker);
+    color: var(--color-text-white);
+    border: 2px solid var(--color-purple-grid);
+    padding: 8px 12px;
+    cursor: pointer;
+    min-width: 36px;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s ease;
+    box-shadow: 2px 2px 0px #000;
+}
+
+.pagination-btn:hover:not(:disabled) {
+    background-color: var(--color-pink-neon);
+    border-color: var(--color-text-white);
+    color: var(--color-text-white);
+    box-shadow: 3px 3px 0px #000;
+    transform: translate(-1px, -1px);
+}
+
+.pagination-btn.active {
+    background-color: var(--color-pink-neon);
+    border-color: var(--color-text-white);
+    color: var(--color-text-white);
+    box-shadow: 0 0 10px var(--color-pink-glow), 2px 2px 0px #000;
+    font-weight: bold;
+}
+
+.pagination-btn.disabled, .pagination-btn:disabled {
+    background-color: #1a1625;
+    color: #4a415a;
+    border-color: #2c253b;
+    cursor: not-allowed;
+    box-shadow: none;
+    opacity: 0.6;
+    transform: none !important;
+}
+
+.page-arrow {
+    color: var(--color-blue-neon);
+    font-size: 12px;
+}
+
+/*
+   --------------------------------------------------------------------------
    CUADRÍCULA Y TARJETAS RETRO
    --------------------------------------------------------------------------
 */
