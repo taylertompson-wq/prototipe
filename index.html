@@ -16,8 +16,16 @@
     <!-- Contenedor para el fondo animado de corazones flotantes -->
     <div id="contenedor-corazones" class="contenedor-corazones" aria-hidden="true"></div>
 
-    <!-- Música o audio ambiental opcional (descomentar si deseas agregar música) -->
-    <!-- <audio id="musica-fondo" loop src="musica.mp3"></audio> -->
+    <!-- Reproductor de audio ambiental para música de fondo -->
+    <audio id="musica-fondo" loop></audio>
+
+    <!-- Control flotante para activar o pausar la música -->
+    <div class="control-musica-flotante">
+        <button id="boton-musica" class="boton-musica" title="Reproducir / Pausar Música de Fondo" aria-label="Control de música">
+            <span id="icono-musica" class="icono-musica">🎵</span>
+            <span class="texto-musica">Música de fondo</span>
+        </button>
+    </div>
 
     <main class="contenedor-principal">
 

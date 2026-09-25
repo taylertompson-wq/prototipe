@@ -49,6 +49,59 @@ body {
 }
 
 /* ==========================================================================
+   CONTROL FLOTANTE DE MÚSICA DE FONDO
+   ========================================================================== */
+
+.control-musica-flotante {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+}
+
+.boton-musica {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    background: rgba(30, 5, 32, 0.75);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--color-tarjeta-borde);
+    border-radius: 30px;
+    color: var(--color-amarillo-principal);
+    font-family: var(--fuente-cuerpo);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    transition: var(--transicion-suave);
+}
+
+.boton-musica:hover {
+    background: rgba(59, 9, 54, 0.9);
+    border-color: var(--color-amarillo-principal);
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(255, 215, 0, 0.3);
+}
+
+.icono-musica {
+    font-size: 1.2rem;
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+.boton-musica.reproduciendo .icono-musica {
+    animation: giroNotas 2s linear infinite;
+}
+
+@keyframes giroNotas {
+    0% { transform: scale(1) rotate(0deg); }
+    50% { transform: scale(1.2) rotate(15deg); }
+    100% { transform: scale(1) rotate(0deg); }
+}
+
+/* ==========================================================================
    FONDO ANIMADO CON CORAZONES FLOTANTES
    ========================================================================== */
 
@@ -438,6 +491,19 @@ body {
    ========================================================================== */
 
 @media (max-width: 600px) {
+    .control-musica-flotante {
+        top: 15px;
+        right: 15px;
+    }
+
+    .boton-musica {
+        padding: 8px 12px;
+    }
+
+    .texto-musica {
+        display: none; /* En pantallas pequeñas se muestra solo el icono */
+    }
+
     .titulo-principal {
         font-size: 2.2rem;
     }

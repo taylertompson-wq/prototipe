@@ -1,12 +1,19 @@
 /* ==========================================================================
    CONFIGURACIÓN PERSONALIZABLE DEL USUARIO
-   ✏️ Puedes modificar fácilmente los textos, imágenes y mensajes en esta sección
+   ✏️ Puedes modificar fácilmente los textos, imágenes, música y mensajes en esta sección
    ========================================================================== */
 
 const CONFIGURACION_USUARIO = {
     // Título y subtítulo principal
     tituloPrincipal: "💛 Para Mi Persona Especial 💛",
     subtituloPrincipal: "Flores amarillas como símbolo de nuestro amor y alegría",
+
+    // Configuración de Música de Fondo
+    musica: {
+        archivo: "Floricienta.mp3",     // Nombre o ruta del archivo de audio MP3
+        reproducirAlFlorecer: true,     // Iniciar la música automáticamente cuando la flor florezca
+        volumen: 0.7                    // Nivel de volumen inicial (rango de 0.0 a 1.0)
+    },
 
     // Mensaje dedicatoria que se revela al florecer
     mensajeDedicatoria: [
@@ -47,7 +54,10 @@ document.addEventListener("DOMContentLoaded", () => {
     // 2. Cargar el contenido editable desde la configuración
     cargarContenidoPersonalizado();
 
-    // 3. Configurar evento de clic en el botón para florecer
+    // 3. Configurar la música de fondo
+    inicializarMusica();
+
+    // 4. Configurar evento de clic en el botón para florecer
     const botonFlorecer = document.getElementById("boton-florecer");
     if (botonFlorecer) {
         botonFlorecer.addEventListener("click", iniciarAnimacionFlor);
@@ -93,7 +103,7 @@ function crearFondoCorazones() {
 
 /* ==========================================================================
    FUNCIÓN: CARGAR CONTENIDO PERSONALIZADO EN EL DOM
-   Rena los elementos HTML con los valores configurados en CONFIGURACION_USUARIO
+   Rellena los elementos HTML con los valores configurados en CONFIGURACION_USUARIO
    ========================================================================== */
 
 function cargarContenidoPersonalizado() {
@@ -109,7 +119,7 @@ function cargarContenidoPersonalizado() {
     if (contenedorMosaico && CONFIGURACION_USUARIO.fotosPareja.length > 0) {
         contenedorMosaico.innerHTML = ""; // Limpiar contenido existente
 
-        CONFIGURACION_USUARIO.fotosPareja.forEach((foto, index) => {
+        CONFIGURACION_USUARIO.fotosPareja.forEach((foto) => {
             const tarjeta = document.createElement("div");
             tarjeta.classList.add("tarjeta-foto");
 
@@ -126,9 +136,68 @@ function cargarContenidoPersonalizado() {
 }
 
 /* ==========================================================================
+   FUNCIÓN: INICIALIZAR Y CONTROLAR MÚSICA DE FONDO
+   Configura el elemento de audio y el botón flotante de control (Play/Pause)
+   ========================================================================== */
+
+let reproductorAudio = null;
+
+function inicializarMusica() {
+    reproductorAudio = document.getElementById("musica-fondo");
+    const botonMusica = document.getElementById("boton-musica");
+
+    if (reproductorAudio && CONFIGURACION_USUARIO.musica.archivo) {
+        reproductorAudio.src = CONFIGURACION_USUARIO.musica.archivo;
+        reproductorAudio.volume = CONFIGURACION_USUARIO.musica.volumen;
+    }
+
+    if (botonMusica) {
+        botonMusica.addEventListener("click", alternarMusica);
+    }
+}
+
+/* Alterna entre reproducir y pausar la música */
+function alternarMusica() {
+    if (!reproductorAudio) return;
+
+    if (reproductorAudio.paused) {
+        reproducirMusica();
+    } else {
+        pausarMusica();
+    }
+}
+
+/* Inicia la reproducción de la música y actualiza el botón de control */
+function reproducirMusica() {
+    if (!reproductorAudio) return;
+
+    reproductorAudio.play().then(() => {
+        const botonMusica = document.getElementById("boton-musica");
+        const iconoMusica = document.getElementById("icono-musica");
+
+        if (botonMusica) botonMusica.classList.add("reproduciendo");
+        if (iconoMusica) iconoMusica.textContent = "🎶";
+    }).catch((error) => {
+        console.warn("La reproducción automática requiere interacción previa del usuario:", error);
+    });
+}
+
+/* Pausa la música de fondo y actualiza el botón de control */
+function pausarMusica() {
+    if (!reproductorAudio) return;
+
+    reproductorAudio.pause();
+    const botonMusica = document.getElementById("boton-musica");
+    const iconoMusica = document.getElementById("icono-musica");
+
+    if (botonMusica) botonMusica.classList.remove("reproduciendo");
+    if (iconoMusica) iconoMusica.textContent = "🎵";
+}
+
+/* ==========================================================================
    FUNCIÓN: ANIMACIÓN COMPLETA DE FLORECIMIENTO
    Coordina la secuencia: Tallo crece -> Hojas brotan -> Flor se abre ->
-   Sección de mensaje y galería se revelan gradualmente.
+   Música inicia -> Sección de mensaje y galería se revelan gradualmente.
    ========================================================================== */
 
 let animacionEjecutada = false;
@@ -136,6 +205,11 @@ let animacionEjecutada = false;
 function iniciarAnimacionFlor() {
     if (animacionEjecutada) return; // Evitar reinicios múltiples
     animacionEjecutada = true;
+
+    // Reproducir música si está activada en la configuración
+    if (CONFIGURACION_USUARIO.musica.reproducirAlFlorecer) {
+        reproducirMusica();
+    }
 
     const tallo = document.querySelector(".tallo");
     const hojas = document.querySelectorAll(".hoja");
