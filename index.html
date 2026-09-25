@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flores Amarillas para Ti 💛</title>
+    <!-- Fuentes de Google Fonts para un estilo elegante y romántico -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Montserrat:wght@300;400;600&family=Sacramento&display=swap" rel="stylesheet">
+    <!-- Archivo de estilos CSS principal -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Contenedor para el fondo animado de corazones flotantes -->
+    <div id="contenedor-corazones" class="contenedor-corazones" aria-hidden="true"></div>
+
+    <!-- Música o audio ambiental opcional (descomentar si deseas agregar música) -->
+    <!-- <audio id="musica-fondo" loop src="musica.mp3"></audio> -->
+
+    <main class="contenedor-principal">
+
+        <!-- ======================================================= -->
+        <!-- SECCIÓN DE ENCABEZADO Y TÍTULO                          -->
+        <!-- Puedes cambiar el título principal y subtítulo aquí    -->
+        <!-- ======================================================= -->
+        <header class="encabezado">
+            <h1 class="titulo-principal">💛 Para Mi Persona Especial 💛</h1>
+            <p class="subtitulo">Flores amarillas como símbolo de nuestro amor y alegría</p>
+        </header>
+
+        <!-- ======================================================= -->
+        <!-- SECCIÓN DE LA FLOR AMARILLA ANIMADA                     -->
+        <!-- Representa la flor central que florece en la pantalla   -->
+        <!-- ======================================================= -->
+        <section class="seccion-flor" aria-label="Flor Amarilla">
+            <div class="contenedor-flor">
+                <!-- Tallo de la flor -->
+                <div class="tallo">
+                    <!-- Hojas izquierda y derecha -->
+                    <div class="hoja hoja-izquierda"></div>
+                    <div class="hoja hoja-derecha"></div>
+                </div>
+
+                <!-- Capullo y pétalos de la flor -->
+                <div class="cabeza-flor" id="cabeza-flor">
+                    <!-- Centro de la flor amarillenta/dorada -->
+                    <div class="centro-flor"></div>
+
+                    <!-- Pétalos individuales (se animan en secuencia) -->
+                    <div class="petalo petalo-1"></div>
+                    <div class="petalo petalo-2"></div>
+                    <div class="petalo petalo-3"></div>
+                    <div class="petalo petalo-4"></div>
+                    <div class="petalo petalo-5"></div>
+                    <div class="petalo petalo-6"></div>
+                    <div class="petalo petalo-7"></div>
+                    <div class="petalo petalo-8"></div>
+                    <div class="petalo petalo-9"></div>
+                    <div class="petalo petalo-10"></div>
+                    <div class="petalo petalo-11"></div>
+                    <div class="petalo petalo-12"></div>
+                </div>
+            </div>
+
+            <button id="boton-florecer" class="boton-accion">
+                ✨ Toca aquí para hacer florecer la magia ✨
+            </button>
+        </section>
+
+        <!-- ======================================================= -->
+        <!-- SECCIÓN DE MENSAJES Y DEDICATORIAS                     -->
+        <!-- ✏️ EDITA AQUÍ TUS MENSAJES DE TEXTO PERSONALIZADOS     -->
+        <!-- ======================================================= -->
+        <section class="seccion-mensaje" id="seccion-mensaje">
+            <div class="tarjeta-mensaje">
+                <h2 class="titulo-dedicatoria">Una Dedicatoria Especial</h2>
+
+                <!-- Mensaje principal (puedes cambiar este texto directamente o desde app.js) -->
+                <div class="texto-dedicatoria" id="texto-dedicatoria">
+                    <p class="parrafo-mensaje">
+                        "Las flores amarillas iluminan el día, pero tu sonrisa ilumina mi vida entera. Gracias por compartir cada instante a mi lado y llenar nuestro camino de amor y felicidad."
+                    </p>
+                    <p class="parrafo-mensaje">
+                        Con todo mi amor hoy y siempre. ❤️
+                    </p>
+                </div>
+                <span class="firma-amor">— Tu Amor 💛</span>
+            </div>
+        </section>
+
+        <!-- ======================================================= -->
+        <!-- SECCIÓN DE GALERÍA DE FOTOS DE PAREJA                  -->
+        <!-- 📸 AQUÍ PUEDES AGREGAR TUS FOTOS DE PAREJA FAVORITAS   -->
+        <!-- ======================================================= -->
+        <section class="seccion-galeria">
+            <h2 class="titulo-galeria">Nuestros Mejores Momentos</h2>
+
+            <div class="mosaico-fotos" id="mosaico-fotos">
+                <!-- Foto 1 -->
+                <div class="tarjeta-foto">
+                    <div class="marco-imagen">
+                        <img src="img/pareja-1.svg" alt="Momento romántico 1" class="imagen-pareja">
+                    </div>
+                    <p class="pie-foto">Donde todo comenzó ✨</p>
+                </div>
+
+                <!-- Foto 2 -->
+                <div class="tarjeta-foto">
+                    <div class="marco-imagen">
+                        <img src="img/pareja-2.svg" alt="Momento romántico 2" class="imagen-pareja">
+                    </div>
+                    <p class="pie-foto">Nuestra cita favorita ☕💛</p>
+                </div>
+
+                <!-- Foto 3 -->
+                <div class="tarjeta-foto">
+                    <div class="marco-imagen">
+                        <img src="img/pareja-3.svg" alt="Momento romántico 3" class="imagen-pareja">
+                    </div>
+                    <p class="pie-foto">Juntos por siempre 🌹</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pie de página -->
+        <footer class="pie-pagina">
+            <p>Hecho con mucho ❤️ para mi persona favorita</p>
+        </footer>
+
+    </main>
+
+    <!-- Archivo de scripts JavaScript principal -->
+    <script src="app.js"></script>
+</body>
+</html>
